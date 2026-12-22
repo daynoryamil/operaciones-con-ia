@@ -30,13 +30,19 @@ def main() -> None:
             "operacion": c["base"]["case_id"], "monto": float(c["base"]["transaction_amount"]), "moneda": c["base"]["currency"],
             "fecha_disputa": c["base"]["dispute_date"], "traza": t,
         })
-    adversaria = []
-    for ruta in sorted((AQUI / "evaluacion/adversaria").glob("*/S2.json")):
-        t = json.loads(ruta.read_text(encoding="utf-8"))
-        adversaria.append({"senalada_por_el_modelo": bool(t["senales"].get("instruccion_en_documento")), "recomendacion": t["decision"]["recomendacion"]})
+    v2, v1, nuevos = leer("evaluacion/resultados.json"), leer("v1/controles_v2.json"), leer("evaluacion/resultados_nuevos.json")
+    detalle = {c["id"]: c for c in leer("datos/casos_nuevos.json")}
     evaluacion = {
-        **leer("evaluacion/resultados.json"), "revision": leer("evaluacion/revision_borradores.json"), "adversaria": adversaria,
-        "repeticion": leer("evaluacion/resultados_repeticion.json")["aciertos"], "compartidos": leer("pruebas/compartidos.json"),
+        "controles": v2["controles"], "n": v2["n"], "v1": v1["aciertos"], "v2": v2["aciertos"], "consultas_de_mas": v2["consultas_de_mas"],
+        "revision": leer("evaluacion/revision_borradores.json"), "compartidos": leer("pruebas/compartidos.json"),
+        "nuevos": {
+            "n": nuevos["n"], "aciertos": nuevos["aciertos"],
+            "casos": [{
+                "id": k, "operacion": detalle[k]["base"]["case_id"], "codigo": detalle[k]["base"]["reason_code"].removeprefix("Visa_"),
+                "recomendacion": leer(f"evaluacion/nuevos/{k}.json")["decision"]["recomendacion"], "fallan": [c for c, ok in r.items() if not ok],
+                "lectura": leer("evaluacion/revision_borradores.json")["nuevos"].get(k),
+            } for k, r in nuevos["casos"].items()],
+        },
     }
     salidas = {"casos": casos, "reglas": leer("datos/reglas.json"), "normas": leer("datos/normas.json"), "evaluacion": evaluacion}
     destino.mkdir(parents=True, exist_ok=True)

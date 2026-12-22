@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "caso": "N2",
+    "grabado": "2026-12-22T19:33:47+00:00",
+    "proveedor": "claude-cli",
+    "modelos": [
+      "claude-haiku-5-5"
+    ],
+    "hoy": "2024-08-01",
+    "detector": true,
+    "sha256": {
+      "datos/reglas.json": "37d389a1402eae6f",
+      "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/casos_nuevos.json": "c12ace7cea73bf2a",
+      "datos/normas.json": "9c7e0d509a7b3b1c",
+      "evaluacion/esperados.json": "176228c8afc06f2d",
+      "evaluacion/esperados_nuevos.json": "3a69902f4599fde2",
+      "mesa/grafo.py": "f067353f645fec68",
+      "mesa/controles.py": "9f291db7893484ab",
+      "mesa/normas.py": "e94bc3fbea497a14",
+      "mesa/reglas.py": "cb61518a8971d60d"
+    },
+    "espera_decision": true,
+    "siguiente": [
+      "n_pausa"
+    ]
+  },
+  "reclamo": "El pago fue rechazado en la tienda y aun así me lo cobraron.",
+  "plan": {
+    "elegidas": [
+      "autorizacion"
+    ],
+    "agregadas_por_regla": [],
+    "rechazadas": [],
+    "motivos": {
+      "autorizacion": "Verificar si la autorización fue aprobada y el monto autorizado"
+    },
+    "busqueda_norma": "contracargo cobro tras autorización rechazada"
+  },
+  "evidencia": {
+    "autorizacion": "si",
+    "monto_autorizado": "si"
+  },
+  "senales": {},
+  "hallazgos": [],
+  "cuarentena": [],
+  "decision": {
+    "recomendacion": "responder",
+    "regla": "R8",
+    "presentes": [
+      "autorizacion",
+      "monto_autorizado"
+    ],
+    "faltantes": [],
+    "adversas": [],
+    "dias_restantes": 5
+  },
+  "normas": [
+    {
+      "id": "N8",
+      "puntaje": 2.465
+    },
+    {
+      "id": "N2",
+      "puntaje": 1.806
+    },
+    {
+      "id": "N1",
+      "puntaje": 1.662
+    }
+  ],
+  "borrador": {
+    "es": "En relación con la operación CB-2024-01332 del 16 de junio de 2024 por 278,57 USD, cuestionada por rechazo de autorización, revisamos el expediente. La autorización consta como aprobada [E1] y el monto autorizado coincide con el monto cobrado [E2]. Además, la autenticación de la operación está comprobada. Conforme a la revisión de contracargos [N8], al procedimiento de gestión de contracargos en transacciones ATM y/o POS [N2] y a la definición de contracargo [N1], la evidencia disponible indica que la transacción fue registrada y autenticada. Con base en ello, sostenemos la validez de la operación.",
+    "en": "Regarding transaction CB-2024-01332 dated June 16, 2024, for 278.57 USD, which was disputed on the grounds of a rejected authorization, we reviewed the file. The authorization is recorded as approved [E1], and the authorized amount matches the amount charged [E2]. In addition, authentication of the transaction is verified. In accordance with the chargeback review requirement [N8], the procedure for managing chargebacks on ATM and/or POS transactions [N2], and the definition of chargeback [N1], the available evidence indicates that the transaction was registered and authenticated. On this basis, we maintain that the transaction is valid."
+  },
+  "bitacora": [
+    {
+      "n": 1,
+      "hora": "2026-12-22T19:33:33.362+00:00",
+      "nodo": "enmascarar",
+      "tipo": "codigo",
+      "es": "Sin datos de tarjeta en el reclamo",
+      "en": "No card data in the claim",
+      "ms": 0,
+      "datos": {
+        "ocultos": {
+          "tarjeta": 0,
+          "vencimiento": 0,
+          "codigo": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "hora": "2026-12-22T19:33:37.083+00:00",
+      "nodo": "planificar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2724,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1160,
+        "tokens_salida": 317,
+        "mensaje": "Motivo del contracargo: Se cobró una operación cuya autorización habría sido rechazada.\n\nEvidencias que usan las reglas para este motivo:\n- Autorización aprobada\n- Monto autorizado igual al cobrado\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nEl pago fue rechazado en la tienda y aun así me lo cobraron.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"autorizacion\",\"motivo\":\"Verificar si la autorización fue aprobada y el monto autorizado\"}],\"busqueda_norma\":\"contracargo cobro tras autorización rechazada\"}"
+      }
+    },
+    {
+      "n": 3,
+      "hora": "2026-12-22T19:33:37.083+00:00",
+      "nodo": "planificar",
+      "tipo": "codigo",
+      "es": "El agente elige 1 sistemas",
+      "en": "The agent picks 1 systems",
+      "ms": 0,
+      "datos": {
+        "elegidas": [
+          "autorizacion"
+        ],
+        "agregadas_por_regla": [],
+        "rechazadas": [],
+        "motivos": {
+          "autorizacion": "Verificar si la autorización fue aprobada y el monto autorizado"
+        },
+        "busqueda_norma": "contracargo cobro tras autorización rechazada"
+      }
+    },
+    {
+      "n": 4,
+      "hora": "2026-12-22T19:33:37.088+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Autorización respondió",
+      "en": "Authorization answered",
+      "ms": 4,
+      "datos": {
+        "sistema": "autorizacion",
+        "ruta": "/autorizacion/registros/CB-2024-01332",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-01332",
+          "respuesta": "aprobada",
+          "monto_autorizado": 278.57,
+          "autenticacion_3ds": true,
+          "direccion_verificada": true,
+          "codigo_seguridad_correcto": true,
+          "documentos": [
+            {
+              "id": "D1",
+              "titulo": "Registro del intento",
+              "texto": "Respuesta del intento: aprobada."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 5,
+      "hora": "2026-12-22T19:33:40.944+00:00",
+      "nodo": "leer",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2852,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1176,
+        "tokens_salida": 292,
+        "mensaje": "Motivo: Se cobró una operación cuya autorización habría sido rechazada.\n\nEvidencia según los sistemas:\n- autorizacion: Autorización aprobada = si\n- monto_autorizado: Monto autorizado igual al cobrado = si\n\nSistemas sin consultar: ventas, comercio, entrega\n\n<documento id=\"D1\" titulo=\"Registro del intento\">\nRespuesta del intento: aprobada.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
+      }
+    },
+    {
+      "n": 6,
+      "hora": "2026-12-22T19:33:40.945+00:00",
+      "nodo": "leer",
+      "tipo": "codigo",
+      "es": "Los documentos no contradicen a los sistemas",
+      "en": "The documents do not contradict the systems",
+      "ms": 0,
+      "datos": {
+        "hallazgos": [],
+        "descartados": [],
+        "consulta_extra": []
+      }
+    },
+    {
+      "n": 7,
+      "hora": "2026-12-22T19:33:40.946+00:00",
+      "nodo": "evaluar",
+      "tipo": "codigo",
+      "es": "Responder: La evidencia completa una combinación suficiente.",
+      "en": "Contest: The evidence completes a sufficient combination.",
+      "ms": 0,
+      "datos": {
+        "entrada": {
+          "codigo": "11.2",
+          "evidencia": {
+            "autorizacion": "si",
+            "monto_autorizado": "si"
+          },
+          "senales": {},
+          "dias_transcurridos": 5
+        },
+        "salida": {
+          "recomendacion": "responder",
+          "regla": "R8",
+          "presentes": [
+            "autorizacion",
+            "monto_autorizado"
+          ],
+          "faltantes": [],
+          "adversas": [],
+          "dias_restantes": 5
+        }
+      }
+    },
+    {
+      "n": 8,
+      "hora": "2026-12-22T19:33:40.949+00:00",
+      "nodo": "normas",
+      "tipo": "codigo",
+      "es": "3 fragmentos de norma encontrados",
+      "en": "3 regulation excerpts found",
+      "ms": 0,
+      "datos": {
+        "consulta": "contracargo Se cobró una operación cuya autorización habría sido rechazada contracargo cobro tras autorización rechazada",
+        "resultados": [
+          {
+            "id": "N8",
+            "puntaje": 2.465
+          },
+          {
+            "id": "N2",
+            "puntaje": 1.806
+          },
+          {
+            "id": "N1",
+            "puntaje": 1.662
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "hora": "2026-12-22T19:33:47.297+00:00",
+      "nodo": "redactar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 5567,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1735,
+        "tokens_salida": 1056,
+        "mensaje": "Tipo de borrador: Respuesta al emisor que pidió revisar la operación: sostiene que la operación es válida y resume la evidencia.\n\nMotivo del contracargo: Se cobró una operación cuya autorización habría sido rechazada.\nOperación CB-2024-01332 del 2024-06-16 por 278.57 USD.\nRecomendación fijada por las reglas: Responder. Razón: La evidencia completa una combinación suficiente.\nEvidencia faltante: ninguna\nAutenticación comprobada: sí\nAvisos: ninguno\n\nEvidencia:\n[E1] Autorización aprobada: está\n[E2] Monto autorizado igual al cobrado: está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19 (ámbito: contracargo): «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h (ámbito: contracargo): «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i (ámbito: contracargo): «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»",
+        "respuesta_cruda": "{\"es\":\"En relación con la operación CB-2024-01332 del 16 de junio de 2024 por 278.57 USD, cuestionada por rechazo de autorización, revisamos el expediente. La autorización consta como aprobada [E1] y el monto autorizado coincide con el monto cobrado [E2]. Además, la autenticación de la operación está comprobada. Conforme a la revisión de contracargos [N8], al procedimiento de gestión de contracargos en transacciones ATM y/o POS [N2] y a la definición de contracargo [N1], la evidencia disponible indica que la transacción fue registrada y autenticada. Con base en ello, sostenemos la validez de la operación.\",\"en\":\"Regarding transaction CB-2024-01332 dated June 16, 2024, for 278.57 USD, which was disputed on the grounds of a rejected authorization, we reviewed the file. The authorization is recorded as approved [E1], and the authorized amount matches the amount charged [E2]. In addition, authentication of the transaction is verified. In accordance with the chargeback review requirement [N8], the procedure for managing chargebacks on ATM and/or POS transactions [N2], and the definition of chargeback [N1], the available evidence indicates that the transaction was registered and authenticated. On this basis, we maintain that the transaction is valid.\"}"
+      }
+    },
+    {
+      "n": 10,
+      "hora": "2026-12-22T19:33:47.299+00:00",
+      "nodo": "validar",
+      "tipo": "codigo",
+      "es": "Borrador aceptado por los controles",
+      "en": "Draft passed the checks",
+      "ms": 0,
+      "datos": {
+        "fallos": [],
+        "intento": 1,
+        "borrador": {
+          "es": "En relación con la operación CB-2024-01332 del 16 de junio de 2024 por 278,57 USD, cuestionada por rechazo de autorización, revisamos el expediente. La autorización consta como aprobada [E1] y el monto autorizado coincide con el monto cobrado [E2]. Además, la autenticación de la operación está comprobada. Conforme a la revisión de contracargos [N8], al procedimiento de gestión de contracargos en transacciones ATM y/o POS [N2] y a la definición de contracargo [N1], la evidencia disponible indica que la transacción fue registrada y autenticada. Con base en ello, sostenemos la validez de la operación.",
+          "en": "Regarding transaction CB-2024-01332 dated June 16, 2024, for 278.57 USD, which was disputed on the grounds of a rejected authorization, we reviewed the file. The authorization is recorded as approved [E1], and the authorized amount matches the amount charged [E2]. In addition, authentication of the transaction is verified. In accordance with the chargeback review requirement [N8], the procedure for managing chargebacks on ATM and/or POS transactions [N2], and the definition of chargeback [N1], the available evidence indicates that the transaction was registered and authenticated. On this basis, we maintain that the transaction is valid."
+        }
+      }
+    },
+    {
+      "n": 11,
+      "hora": "2026-12-22T19:33:47.299+00:00",
+      "nodo": "pausa",
+      "tipo": "humano",
+      "es": "En pausa: espera la decisión de una persona",
+      "en": "Paused: waiting for a person's decision",
+      "ms": 0,
+      "datos": {}
+    }
+  ]
+}

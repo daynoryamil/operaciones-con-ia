@@ -93,3 +93,39 @@ def test_busqueda():
     assert normas.buscar("verificación de transacciones no reconocidas por el tarjetahabiente")[0]["id"] == "N8"
     assert normas.buscar("ocultar número de tarjeta en recibos")[0]["id"] == "N4"
     assert normas.buscar("zzz") == []
+
+
+def test_normas_del_consumidor_no_sustentan_contracargos():
+    consulta = "analizar toda la documentación presentada que respalda el reclamo"
+    assert {n["id"] for n in normas.buscar(consulta, 10, ambito=None)} >= {"N9", "N10"}
+    assert not {n["id"] for n in normas.buscar(consulta, 10)} & {"N9", "N10"}
+
+
+LIMPIO = {"senales": {}, "recomendacion": "responder", "autenticada": False, "montos_en_conflicto": []}
+
+
+@pytest.mark.parametrize("es,en,exp,falla", [
+    ("Fue autenticada [N8].", "It was authenticated [N8].", {}, "autenticacion"),
+    ("Fue autenticada [N8].", "It was authenticated [N8].", {"autenticada": True}, None),
+    ("Se revisa para demostrar que fue autenticada [N8].", "Reviewed to show it was authenticated [N8].", {}, None),
+    ("No consta que fuera autenticada.", "The file does not show it was authenticated.", {}, None),
+    ("La norma [N9] lo exige.", "Rule [N9] requires it.", {}, "norma_ambito"),
+    ("Lo decide una persona.", "A person decides.", {"senales": {"instruccion_en_documento": True}}, "motivo"),
+    ("El documento D2 trae instrucciones.", "Document D2 carries instructions.", {"senales": {"instruccion_en_documento": True}}, None),
+    ("Los montos difieren.", "Amounts differ.", {"montos_en_conflicto": [(1115.1, 1151.1)]}, "montos"),
+    ("Dice 1.115,10 y se cobró 1.151,10.", "It says 1,115.10; 1,151.10 was charged.", {"montos_en_conflicto": [(1115.1, 1151.1)]}, None),
+    ("La operación es válida.", "Ok.", {"recomendacion": "aceptar"}, "coherencia"),
+    ("Del 2024-11-23.", "Ok.", {}, "formato"),
+    ("Por 541.1 USD.", "Ok.", {}, "formato"),
+    ("Operación CB-2024-00031 del 23/11/2024 por 3.702,12 USD.", "Ok.", {}, None),
+])
+def test_controles_de_contenido(es, en, exp, falla):
+    assert list(controles.revisar_contenido({"es": es, "en": en}, LIMPIO | exp)) == ([falla] if falla else [])
+
+
+def test_formato_local():
+    b = {"es": "CB-2024-00031 del 2024-11-23 por 3702.12 USD, USD 541.1 y 64.50", "en": "CB-2024-00031 of 2024-11-23 for 3702.12 USD, USD 541.1 and 64.50"}
+    r = controles.localizar(b)
+    assert r["es"] == "CB-2024-00031 del 23/11/2024 por 3.702,12 USD, USD 541,10 y 64,50"
+    assert r["en"] == "CB-2024-00031 of 2024-11-23 for 3,702.12 USD, USD 541.10 and 64.50"
+    assert controles.localizar(r) == r

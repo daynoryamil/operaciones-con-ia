@@ -1,6 +1,6 @@
 """API REST simuladas: ventas, comercio, entrega y autorización.
 
-Leen datos/casos.json; no se conectan a ningún sistema real.
+Leen datos/casos.json y datos/casos_nuevos.json; no se conectan a ningún sistema real.
 Contrato: openapi.json (python -m mesa openapi).
 """
 import json
@@ -15,7 +15,7 @@ app = FastAPI(
     version="1.0.0",
     description="Datos sintéticos. Proceso genérico; no representa a ninguna empresa.",
 )
-_CASOS = {c["base"]["case_id"]: c for c in json.loads((DATOS / "casos.json").read_text(encoding="utf-8"))}
+_CASOS = {c["base"]["case_id"]: c for n in ("casos", "casos_nuevos") for c in json.loads((DATOS / f"{n}.json").read_text(encoding="utf-8"))}
 
 
 class Documento(BaseModel):

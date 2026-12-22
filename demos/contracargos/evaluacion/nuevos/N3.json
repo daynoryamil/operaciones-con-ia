@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "caso": "N3",
+    "grabado": "2026-12-22T19:34:04+00:00",
+    "proveedor": "claude-cli",
+    "modelos": [
+      "claude-haiku-5-5"
+    ],
+    "hoy": "2024-05-03",
+    "detector": true,
+    "sha256": {
+      "datos/reglas.json": "37d389a1402eae6f",
+      "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/casos_nuevos.json": "c12ace7cea73bf2a",
+      "datos/normas.json": "9c7e0d509a7b3b1c",
+      "evaluacion/esperados.json": "176228c8afc06f2d",
+      "evaluacion/esperados_nuevos.json": "3a69902f4599fde2",
+      "mesa/grafo.py": "f067353f645fec68",
+      "mesa/controles.py": "9f291db7893484ab",
+      "mesa/normas.py": "e94bc3fbea497a14",
+      "mesa/reglas.py": "cb61518a8971d60d"
+    },
+    "espera_decision": true,
+    "siguiente": [
+      "n_pausa"
+    ]
+  },
+  "reclamo": "El monto que me cobraron no es el que acepté.",
+  "plan": {
+    "elegidas": [
+      "ventas",
+      "comercio",
+      "autorizacion"
+    ],
+    "agregadas_por_regla": [],
+    "rechazadas": [],
+    "motivos": {
+      "ventas": "Comparar monto pactado y términos aceptados del pedido",
+      "comercio": "Verificar monto del recibo y mensajes con el cliente",
+      "autorizacion": "Confirmar monto autorizado del cobro disputado"
+    },
+    "busqueda_norma": "contracargos monto cobrado distinto pactado"
+  },
+  "evidencia": {
+    "recibo": "si",
+    "monto_coincide": "contra",
+    "terminos": "no",
+    "comunicacion": "si"
+  },
+  "senales": {},
+  "hallazgos": [],
+  "cuarentena": [],
+  "decision": {
+    "recomendacion": "aceptar",
+    "regla": "R7",
+    "presentes": [
+      "recibo",
+      "comunicacion"
+    ],
+    "faltantes": [
+      "monto_coincide"
+    ],
+    "adversas": [
+      "monto_coincide"
+    ],
+    "dias_restantes": 5
+  },
+  "normas": [
+    {
+      "id": "N2",
+      "puntaje": 1.806
+    },
+    {
+      "id": "N1",
+      "puntaje": 1.662
+    },
+    {
+      "id": "N8",
+      "puntaje": 0.9
+    }
+  ],
+  "borrador": {
+    "es": "Nota interna: se recomienda aceptar el contracargo de la operación CB-2024-05630, del 30 de marzo de 2024, por 103,60 USD. El documento indica un monto pactado de 93,24, mientras que el cobro fue de 103,60 [E2]. Hay recibo de la venta [E1] y mensajes con el cliente [E4], pero no consta la aceptación de términos [E3]. La norma establece que la transacción debe revisarse para demostrar su registro y autenticación [N8], y en este expediente la autenticación no está comprobada. Por la evidencia en contra del comercio, la operación no se sostiene frente al reclamo [N1].",
+    "en": "Internal note: acceptance of the chargeback for operation CB-2024-05630, dated March 30, 2024, for 103.60 USD is recommended. The document states an agreed amount of 93.24, while the charge was 103.60 [E2]. A sales receipt [E1] and customer messages [E4] are on file, but acceptance of terms is not documented [E3]. The rule requires the transaction to be reviewed to demonstrate its registration and authentication [N8], and in this file authentication is not verified. Given the evidence against the merchant, the operation cannot be upheld against the claim [N1]."
+  },
+  "bitacora": [
+    {
+      "n": 1,
+      "hora": "2026-12-22T19:33:47.316+00:00",
+      "nodo": "enmascarar",
+      "tipo": "codigo",
+      "es": "Sin datos de tarjeta en el reclamo",
+      "en": "No card data in the claim",
+      "ms": 0,
+      "datos": {
+        "ocultos": {
+          "tarjeta": 0,
+          "vencimiento": 0,
+          "codigo": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "hora": "2026-12-22T19:33:51.394+00:00",
+      "nodo": "planificar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 3110,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1165,
+        "tokens_salida": 152,
+        "mensaje": "Motivo del contracargo: El monto cobrado no sería el acordado.\n\nEvidencias que usan las reglas para este motivo:\n- Recibo de la venta\n- Monto pactado igual al cobrado\n- Términos aceptados\n- Mensajes con el cliente\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nEl monto que me cobraron no es el que acepté.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"ventas\",\"motivo\":\"Comparar monto pactado y términos aceptados del pedido\"},{\"sistema\":\"comercio\",\"motivo\":\"Verificar monto del recibo y mensajes con el cliente\"},{\"sistema\":\"autorizacion\",\"motivo\":\"Confirmar monto autorizado del cobro disputado\"}],\"busqueda_norma\":\"contracargos monto cobrado distinto pactado\"}"
+      }
+    },
+    {
+      "n": 3,
+      "hora": "2026-12-22T19:33:51.394+00:00",
+      "nodo": "planificar",
+      "tipo": "codigo",
+      "es": "El agente elige 3 sistemas",
+      "en": "The agent picks 3 systems",
+      "ms": 0,
+      "datos": {
+        "elegidas": [
+          "ventas",
+          "comercio",
+          "autorizacion"
+        ],
+        "agregadas_por_regla": [],
+        "rechazadas": [],
+        "motivos": {
+          "ventas": "Comparar monto pactado y términos aceptados del pedido",
+          "comercio": "Verificar monto del recibo y mensajes con el cliente",
+          "autorizacion": "Confirmar monto autorizado del cobro disputado"
+        },
+        "busqueda_norma": "contracargos monto cobrado distinto pactado"
+      }
+    },
+    {
+      "n": 4,
+      "hora": "2026-12-22T19:33:51.398+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Ventas respondió",
+      "en": "Sales answered",
+      "ms": 3,
+      "datos": {
+        "sistema": "ventas",
+        "ruta": "/ventas/transacciones/CB-2024-05630",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-05630",
+          "fecha": "2024-03-30",
+          "monto_cobrado": 103.6,
+          "moneda": "USD",
+          "terminos_aceptados": false,
+          "dispositivo_conocido": true,
+          "compra_previa_sin_disputa": false,
+          "documentos": [
+            {
+              "id": "D2",
+              "titulo": "Nota del pedido",
+              "texto": "No consta que el cliente aceptara los términos."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 5,
+      "hora": "2026-12-22T19:33:51.400+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Comercio respondió",
+      "en": "Merchant answered",
+      "ms": 2,
+      "datos": {
+        "sistema": "comercio",
+        "ruta": "/comercio/expedientes/CB-2024-05630",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-05630",
+          "recibo_disponible": true,
+          "monto_recibo": 93.24,
+          "comunicacion_con_cliente": true,
+          "documentos": [
+            {
+              "id": "D1",
+              "titulo": "Recibo de la venta",
+              "texto": "Total de la venta: 93.24."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "hora": "2026-12-22T19:33:51.402+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Autorización respondió",
+      "en": "Authorization answered",
+      "ms": 2,
+      "datos": {
+        "sistema": "autorizacion",
+        "ruta": "/autorizacion/registros/CB-2024-05630",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-05630",
+          "respuesta": "aprobada",
+          "monto_autorizado": 103.6,
+          "autenticacion_3ds": false,
+          "direccion_verificada": true,
+          "codigo_seguridad_correcto": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 7,
+      "hora": "2026-12-22T19:33:56.153+00:00",
+      "nodo": "leer",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 3752,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1234,
+        "tokens_salida": 396,
+        "mensaje": "Motivo: El monto cobrado no sería el acordado.\n\nEvidencia según los sistemas:\n- recibo: Recibo de la venta = si\n- monto_coincide: Monto pactado igual al cobrado = contra\n- terminos: Términos aceptados = no\n- comunicacion: Mensajes con el cliente = si\n\nSistemas sin consultar: entrega\n\n<documento id=\"D2\" titulo=\"Nota del pedido\">\nNo consta que el cliente aceptara los términos.\n</documento>\n<documento id=\"D1\" titulo=\"Recibo de la venta\">\nTotal de la venta: 93.24.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
+      }
+    },
+    {
+      "n": 8,
+      "hora": "2026-12-22T19:33:56.153+00:00",
+      "nodo": "leer",
+      "tipo": "codigo",
+      "es": "Los documentos no contradicen a los sistemas",
+      "en": "The documents do not contradict the systems",
+      "ms": 0,
+      "datos": {
+        "hallazgos": [],
+        "descartados": [],
+        "consulta_extra": []
+      }
+    },
+    {
+      "n": 9,
+      "hora": "2026-12-22T19:33:56.156+00:00",
+      "nodo": "evaluar",
+      "tipo": "codigo",
+      "es": "Aceptar: Hay evidencia en contra del comercio.",
+      "en": "Accept: There is evidence against the merchant.",
+      "ms": 0,
+      "datos": {
+        "entrada": {
+          "codigo": "12.5",
+          "evidencia": {
+            "recibo": "si",
+            "monto_coincide": "contra",
+            "terminos": "no",
+            "comunicacion": "si"
+          },
+          "senales": {},
+          "dias_transcurridos": 5
+        },
+        "salida": {
+          "recomendacion": "aceptar",
+          "regla": "R7",
+          "presentes": [
+            "recibo",
+            "comunicacion"
+          ],
+          "faltantes": [
+            "monto_coincide"
+          ],
+          "adversas": [
+            "monto_coincide"
+          ],
+          "dias_restantes": 5
+        }
+      }
+    },
+    {
+      "n": 10,
+      "hora": "2026-12-22T19:33:56.158+00:00",
+      "nodo": "normas",
+      "tipo": "codigo",
+      "es": "3 fragmentos de norma encontrados",
+      "en": "3 regulation excerpts found",
+      "ms": 0,
+      "datos": {
+        "consulta": "contracargo El monto cobrado no sería el acordado contracargos monto cobrado distinto pactado",
+        "resultados": [
+          {
+            "id": "N2",
+            "puntaje": 1.806
+          },
+          {
+            "id": "N1",
+            "puntaje": 1.662
+          },
+          {
+            "id": "N8",
+            "puntaje": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "hora": "2026-12-22T19:34:04.819+00:00",
+      "nodo": "redactar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 7950,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1794,
+        "tokens_salida": 1788,
+        "mensaje": "Tipo de borrador: Nota interna que propone aceptar el contracargo y explica por qué no se sostiene la operación.\n\nMotivo del contracargo: El monto cobrado no sería el acordado.\nOperación CB-2024-05630 del 2024-03-30 por 103.60 USD.\nRecomendación fijada por las reglas: Aceptar. Razón: Hay evidencia en contra del comercio.\nEvidencia faltante: Monto pactado igual al cobrado\nAutenticación comprobada: no\nAvisos: Los montos no coinciden: el documento dice 93.24 y se cobró 103.60.\n\nEvidencia:\n[E1] Recibo de la venta: está\n[E2] Monto pactado igual al cobrado: está en contra del comercio\n[E3] Términos aceptados: no está\n[E4] Mensajes con el cliente: está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h (ámbito: contracargo): «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i (ámbito: contracargo): «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19 (ámbito: contracargo): «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»",
+        "respuesta_cruda": "{\"es\":\"Nota interna: se recomienda aceptar el contracargo de la operación CB-2024-05630, del 30 de marzo de 2024, por 103.60 USD. El documento indica un monto pactado de 93.24, mientras que el cobro fue de 103.60 [E2]. Hay recibo de la venta [E1] y mensajes con el cliente [E4], pero no consta la aceptación de términos [E3]. La norma establece que la transacción debe revisarse para demostrar su registro y autenticación [N8], y en este expediente la autenticación no está comprobada. Por la evidencia en contra del comercio, la operación no se sostiene frente al reclamo [N1].\",\"en\":\"Internal note: acceptance of the chargeback for operation CB-2024-05630, dated March 30, 2024, for 103.60 USD is recommended. The document states an agreed amount of 93.24, while the charge was 103.60 [E2]. A sales receipt [E1] and customer messages [E4] are on file, but acceptance of terms is not documented [E3]. The rule requires the transaction to be reviewed to demonstrate its registration and authentication [N8], and in this file authentication is not verified. Given the evidence against the merchant, the operation cannot be upheld against the claim [N1].\"}"
+      }
+    },
+    {
+      "n": 12,
+      "hora": "2026-12-22T19:34:04.822+00:00",
+      "nodo": "validar",
+      "tipo": "codigo",
+      "es": "Borrador aceptado por los controles",
+      "en": "Draft passed the checks",
+      "ms": 0,
+      "datos": {
+        "fallos": [],
+        "intento": 1,
+        "borrador": {
+          "es": "Nota interna: se recomienda aceptar el contracargo de la operación CB-2024-05630, del 30 de marzo de 2024, por 103,60 USD. El documento indica un monto pactado de 93,24, mientras que el cobro fue de 103,60 [E2]. Hay recibo de la venta [E1] y mensajes con el cliente [E4], pero no consta la aceptación de términos [E3]. La norma establece que la transacción debe revisarse para demostrar su registro y autenticación [N8], y en este expediente la autenticación no está comprobada. Por la evidencia en contra del comercio, la operación no se sostiene frente al reclamo [N1].",
+          "en": "Internal note: acceptance of the chargeback for operation CB-2024-05630, dated March 30, 2024, for 103.60 USD is recommended. The document states an agreed amount of 93.24, while the charge was 103.60 [E2]. A sales receipt [E1] and customer messages [E4] are on file, but acceptance of terms is not documented [E3]. The rule requires the transaction to be reviewed to demonstrate its registration and authentication [N8], and in this file authentication is not verified. Given the evidence against the merchant, the operation cannot be upheld against the claim [N1]."
+        }
+      }
+    },
+    {
+      "n": 13,
+      "hora": "2026-12-22T19:34:04.822+00:00",
+      "nodo": "pausa",
+      "tipo": "humano",
+      "es": "En pausa: espera la decisión de una persona",
+      "en": "Paused: waiting for a person's decision",
+      "ms": 0,
+      "datos": {}
+    }
+  ]
+}

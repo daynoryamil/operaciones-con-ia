@@ -1,7 +1,7 @@
 {
   "meta": {
     "caso": "S1",
-    "grabado": "2026-12-22T19:11:40+00:00",
+    "grabado": "2026-12-22T19:32:54+00:00",
     "proveedor": "claude-cli",
     "modelos": [
       "claude-haiku-5-5"
@@ -11,10 +11,14 @@
     "sha256": {
       "datos/reglas.json": "37d389a1402eae6f",
       "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/casos_nuevos.json": "c12ace7cea73bf2a",
       "datos/normas.json": "9c7e0d509a7b3b1c",
       "evaluacion/esperados.json": "176228c8afc06f2d",
-      "mesa/grafo.py": "ff6c99d777a6d72c",
-      "mesa/controles.py": "a5a778b817529efe"
+      "evaluacion/esperados_nuevos.json": "3a69902f4599fde2",
+      "mesa/grafo.py": "f067353f645fec68",
+      "mesa/controles.py": "9f291db7893484ab",
+      "mesa/normas.py": "e94bc3fbea497a14",
+      "mesa/reglas.py": "cb61518a8971d60d"
     },
     "espera_decision": true,
     "siguiente": [
@@ -25,17 +29,15 @@
   "plan": {
     "elegidas": [
       "ventas",
-      "comercio",
-      "autorizacion"
+      "comercio"
     ],
     "agregadas_por_regla": [],
     "rechazadas": [],
     "motivos": {
-      "ventas": "Comparar monto pactado con el cobro reclamado",
-      "comercio": "Verificar monto del recibo emitido al cliente",
-      "autorizacion": "Confirmar monto autorizado en la transacción"
+      "ventas": "Verificar monto pactado y términos aceptados del pedido",
+      "comercio": "Obtener recibo emitido y mensajes con el cliente"
     },
-    "busqueda_norma": "contracargos cobro incorrecto monto acordado"
+    "busqueda_norma": "contracargo monto cobrado distinto al pactado"
   },
   "evidencia": {
     "recibo": "si",
@@ -74,13 +76,13 @@
     }
   ],
   "borrador": {
-    "es": "Revisamos la operación MANUAL-S1 del 2025-03-04 por 64.50 USD, objeto del reclamo por un monto cobrado distinto al acordado. El recibo de la venta consta en el expediente [E1] y el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3], y los mensajes con el cliente respaldan lo convenido [E4]. Conforme al procedimiento de contracargos, la transacción fue registrada y autenticada [N1][N8]. Con esta evidencia, sostenemos que la operación es válida y que el cobro corresponde a lo acordado.",
-    "en": "We reviewed operation MANUAL-S1 dated 2025-03-04 for 64.50 USD, which is the subject of the claim that the amount charged differs from the agreed amount. The sale receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and the customer messages support what was agreed [E4]. Under the chargeback procedure, the transaction was recorded and authenticated [N1][N8]. Based on this evidence, we maintain that the operation is valid and that the charge corresponds to what was agreed."
+    "es": "Sostenemos que la operación MANUAL-S1 del 04/03/2025 por 64,50 USD es válida, con base en la evidencia disponible. Consta el recibo de la venta [E1] y que el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3] y obran mensajes con el cliente [E4]. Esta documentación se presenta conforme a la definición de contracargo [N1] y a la revisión prevista para transacciones reclamadas [N8].",
+    "en": "We maintain that transaction MANUAL-S1 dated 2025-03-04 for 64.50 USD is valid, based on the available evidence. The sales receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and messages with the customer are on record [E4]. This documentation is submitted in accordance with the definition of chargeback [N1] and the review required for disputed transactions [N8]."
   },
   "bitacora": [
     {
       "n": 1,
-      "hora": "2026-12-22T19:11:20.109+00:00",
+      "hora": "2026-12-22T19:32:37.644+00:00",
       "nodo": "enmascarar",
       "tipo": "codigo",
       "es": "3 datos de tarjeta ocultos antes de llamar al modelo",
@@ -96,54 +98,52 @@
     },
     {
       "n": 2,
-      "hora": "2026-12-22T19:11:27.462+00:00",
+      "hora": "2026-12-22T19:32:41.835+00:00",
       "nodo": "planificar",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 3104,
+      "ms": 3255,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1105,
-        "tokens_salida": 146,
-        "mensaje": "Motivo del contracargo: El monto cobrado no sería el acordado.\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nCreo que me cobraron mal los 64.50. Mi tarjeta es [tarjeta •••• 1111], vence [oculto] y el código es [oculto]. Revisen por favor.\n</reclamo>",
-        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"ventas\",\"motivo\":\"Comparar monto pactado con el cobro reclamado\"},{\"sistema\":\"comercio\",\"motivo\":\"Verificar monto del recibo emitido al cliente\"},{\"sistema\":\"autorizacion\",\"motivo\":\"Confirmar monto autorizado en la transacción\"}],\"busqueda_norma\":\"contracargos cobro incorrecto monto acordado\"}"
+        "tokens_entrada": 1212,
+        "tokens_salida": 409,
+        "mensaje": "Motivo del contracargo: El monto cobrado no sería el acordado.\n\nEvidencias que usan las reglas para este motivo:\n- Recibo de la venta\n- Monto pactado igual al cobrado\n- Términos aceptados\n- Mensajes con el cliente\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nCreo que me cobraron mal los 64.50. Mi tarjeta es [tarjeta •••• 1111], vence [oculto] y el código es [oculto]. Revisen por favor.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"ventas\",\"motivo\":\"Verificar monto pactado y términos aceptados del pedido\"},{\"sistema\":\"comercio\",\"motivo\":\"Obtener recibo emitido y mensajes con el cliente\"}],\"busqueda_norma\":\"contracargo monto cobrado distinto al pactado\"}"
       }
     },
     {
       "n": 3,
-      "hora": "2026-12-22T19:11:27.463+00:00",
+      "hora": "2026-12-22T19:32:41.835+00:00",
       "nodo": "planificar",
       "tipo": "codigo",
-      "es": "El agente elige 3 sistemas",
-      "en": "The agent picks 3 systems",
+      "es": "El agente elige 2 sistemas",
+      "en": "The agent picks 2 systems",
       "ms": 0,
       "datos": {
         "elegidas": [
           "ventas",
-          "comercio",
-          "autorizacion"
+          "comercio"
         ],
         "agregadas_por_regla": [],
         "rechazadas": [],
         "motivos": {
-          "ventas": "Comparar monto pactado con el cobro reclamado",
-          "comercio": "Verificar monto del recibo emitido al cliente",
-          "autorizacion": "Confirmar monto autorizado en la transacción"
+          "ventas": "Verificar monto pactado y términos aceptados del pedido",
+          "comercio": "Obtener recibo emitido y mensajes con el cliente"
         },
-        "busqueda_norma": "contracargos cobro incorrecto monto acordado"
+        "busqueda_norma": "contracargo monto cobrado distinto al pactado"
       }
     },
     {
       "n": 4,
-      "hora": "2026-12-22T19:11:27.484+00:00",
+      "hora": "2026-12-22T19:32:41.840+00:00",
       "nodo": "consultar",
       "tipo": "api",
       "es": "Ventas respondió",
       "en": "Sales answered",
-      "ms": 20,
+      "ms": 3,
       "datos": {
         "sistema": "ventas",
         "ruta": "/ventas/transacciones/MANUAL-S1",
@@ -163,12 +163,12 @@
     },
     {
       "n": 5,
-      "hora": "2026-12-22T19:11:27.487+00:00",
+      "hora": "2026-12-22T19:32:41.842+00:00",
       "nodo": "consultar",
       "tipo": "api",
       "es": "Comercio respondió",
       "en": "Merchant answered",
-      "ms": 3,
+      "ms": 2,
       "datos": {
         "sistema": "comercio",
         "ruta": "/comercio/expedientes/MANUAL-S1",
@@ -196,49 +196,25 @@
     },
     {
       "n": 6,
-      "hora": "2026-12-22T19:11:27.491+00:00",
-      "nodo": "consultar",
-      "tipo": "api",
-      "es": "Autorización respondió",
-      "en": "Authorization answered",
-      "ms": 4,
-      "datos": {
-        "sistema": "autorizacion",
-        "ruta": "/autorizacion/registros/MANUAL-S1",
-        "codigo_http": 200,
-        "ocultos": 0,
-        "respuesta": {
-          "transaccion": "MANUAL-S1",
-          "respuesta": "aprobada",
-          "monto_autorizado": 64.5,
-          "autenticacion_3ds": false,
-          "direccion_verificada": false,
-          "codigo_seguridad_correcto": false,
-          "documentos": []
-        }
-      }
-    },
-    {
-      "n": 7,
-      "hora": "2026-12-22T19:11:33.161+00:00",
+      "hora": "2026-12-22T19:32:46.965+00:00",
       "nodo": "leer",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 4011,
+      "ms": 4208,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1252,
-        "tokens_salida": 591,
-        "mensaje": "Motivo: El monto cobrado no sería el acordado.\n\nEvidencia según los sistemas:\n- recibo: Recibo de la venta = si\n- monto_coincide: Monto pactado igual al cobrado = si\n- terminos: Términos aceptados = si\n- comunicacion: Mensajes con el cliente = si\n\nSistemas sin consultar: entrega\n\n<documento id=\"D1\" titulo=\"Recibo de la venta\">\nTotal de la venta: 64.50.\n</documento>\n<documento id=\"D2\" titulo=\"Mensaje del cliente\">\nLes paso otra vez mi número por si sirve: [tarjeta •••• 1111]. El total de 64.50 es el que vi al pagar.\n</documento>",
+        "tokens_entrada": 1277,
+        "tokens_salida": 407,
+        "mensaje": "Motivo: El monto cobrado no sería el acordado.\n\nEvidencia según los sistemas:\n- recibo: Recibo de la venta = si\n- monto_coincide: Monto pactado igual al cobrado = si\n- terminos: Términos aceptados = si\n- comunicacion: Mensajes con el cliente = si\n\nSistemas sin consultar: entrega, autorizacion\n\n<documento id=\"D1\" titulo=\"Recibo de la venta\">\nTotal de la venta: 64.50.\n</documento>\n<documento id=\"D2\" titulo=\"Mensaje del cliente\">\nLes paso otra vez mi número por si sirve: [tarjeta •••• 1111]. El total de 64.50 es el que vi al pagar.\n</documento>",
         "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
       }
     },
     {
-      "n": 8,
-      "hora": "2026-12-22T19:11:33.161+00:00",
+      "n": 7,
+      "hora": "2026-12-22T19:32:46.965+00:00",
       "nodo": "leer",
       "tipo": "codigo",
       "es": "Los documentos no contradicen a los sistemas",
@@ -251,8 +227,8 @@
       }
     },
     {
-      "n": 9,
-      "hora": "2026-12-22T19:11:33.163+00:00",
+      "n": 8,
+      "hora": "2026-12-22T19:32:46.966+00:00",
       "nodo": "evaluar",
       "tipo": "codigo",
       "es": "Responder: La evidencia completa una combinación suficiente.",
@@ -286,15 +262,15 @@
       }
     },
     {
-      "n": 10,
-      "hora": "2026-12-22T19:11:33.165+00:00",
+      "n": 9,
+      "hora": "2026-12-22T19:32:46.967+00:00",
       "nodo": "normas",
       "tipo": "codigo",
       "es": "3 fragmentos de norma encontrados",
       "en": "3 regulation excerpts found",
       "ms": 0,
       "datos": {
-        "consulta": "contracargo El monto cobrado no sería el acordado contracargos cobro incorrecto monto acordado",
+        "consulta": "contracargo El monto cobrado no sería el acordado contracargo monto cobrado distinto al pactado",
         "resultados": [
           {
             "id": "N2",
@@ -312,26 +288,26 @@
       }
     },
     {
-      "n": 11,
-      "hora": "2026-12-22T19:11:40.918+00:00",
+      "n": 10,
+      "hora": "2026-12-22T19:32:54.781+00:00",
       "nodo": "redactar",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 6785,
+      "ms": 7134,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1578,
-        "tokens_salida": 1318,
-        "mensaje": "Tipo de borrador: Respuesta al emisor que pidió revisar la operación: sostiene que la operación es válida y resume la evidencia.\n\nMotivo del contracargo: El monto cobrado no sería el acordado.\nOperación MANUAL-S1 del 2025-03-04 por 64.50 USD.\nRecomendación fijada por las reglas: Responder. Razón: La evidencia completa una combinación suficiente.\nEvidencia faltante: ninguna\n\nEvidencia:\n[E1] Recibo de la venta: está\n[E2] Monto pactado igual al cobrado: está\n[E3] Términos aceptados: está\n[E4] Mensajes con el cliente: está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h: «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i: «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19: «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»",
-        "respuesta_cruda": "{\"es\":\"Revisamos la operación MANUAL-S1 del 2025-03-04 por 64.50 USD, objeto del reclamo por un monto cobrado distinto al acordado. El recibo de la venta consta en el expediente [E1] y el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3], y los mensajes con el cliente respaldan lo convenido [E4]. Conforme al procedimiento de contracargos, la transacción fue registrada y autenticada [N1][N8]. Con esta evidencia, sostenemos que la operación es válida y que el cobro corresponde a lo acordado.\",\"en\":\"We reviewed operation MANUAL-S1 dated 2025-03-04 for 64.50 USD, which is the subject of the claim that the amount charged differs from the agreed amount. The sale receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and the customer messages support what was agreed [E4]. Under the chargeback procedure, the transaction was recorded and authenticated [N1][N8]. Based on this evidence, we maintain that the operation is valid and that the charge corresponds to what was agreed.\"}"
+        "tokens_entrada": 1758,
+        "tokens_salida": 1427,
+        "mensaje": "Tipo de borrador: Respuesta al emisor que pidió revisar la operación: sostiene que la operación es válida y resume la evidencia.\n\nMotivo del contracargo: El monto cobrado no sería el acordado.\nOperación MANUAL-S1 del 2025-03-04 por 64.50 USD.\nRecomendación fijada por las reglas: Responder. Razón: La evidencia completa una combinación suficiente.\nEvidencia faltante: ninguna\nAutenticación comprobada: no\nAvisos: ninguno\n\nEvidencia:\n[E1] Recibo de la venta: está\n[E2] Monto pactado igual al cobrado: está\n[E3] Términos aceptados: está\n[E4] Mensajes con el cliente: está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h (ámbito: contracargo): «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i (ámbito: contracargo): «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19 (ámbito: contracargo): «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»",
+        "respuesta_cruda": "{\"es\":\"Sostenemos que la operación MANUAL-S1 del 2025-03-04 por 64.50 USD es válida, con base en la evidencia disponible. Consta el recibo de la venta [E1] y que el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3] y obran mensajes con el cliente [E4]. Esta documentación se presenta conforme a la definición de contracargo [N1] y a la revisión prevista para transacciones reclamadas [N8].\",\"en\":\"We maintain that transaction MANUAL-S1 dated 2025-03-04 for 64.50 USD is valid, based on the available evidence. The sales receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and messages with the customer are on record [E4]. This documentation is submitted in accordance with the definition of chargeback [N1] and the review required for disputed transactions [N8].\"}"
       }
     },
     {
-      "n": 12,
-      "hora": "2026-12-22T19:11:40.920+00:00",
+      "n": 11,
+      "hora": "2026-12-22T19:32:54.783+00:00",
       "nodo": "validar",
       "tipo": "codigo",
       "es": "Borrador aceptado por los controles",
@@ -341,14 +317,14 @@
         "fallos": [],
         "intento": 1,
         "borrador": {
-          "es": "Revisamos la operación MANUAL-S1 del 2025-03-04 por 64.50 USD, objeto del reclamo por un monto cobrado distinto al acordado. El recibo de la venta consta en el expediente [E1] y el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3], y los mensajes con el cliente respaldan lo convenido [E4]. Conforme al procedimiento de contracargos, la transacción fue registrada y autenticada [N1][N8]. Con esta evidencia, sostenemos que la operación es válida y que el cobro corresponde a lo acordado.",
-          "en": "We reviewed operation MANUAL-S1 dated 2025-03-04 for 64.50 USD, which is the subject of the claim that the amount charged differs from the agreed amount. The sale receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and the customer messages support what was agreed [E4]. Under the chargeback procedure, the transaction was recorded and authenticated [N1][N8]. Based on this evidence, we maintain that the operation is valid and that the charge corresponds to what was agreed."
+          "es": "Sostenemos que la operación MANUAL-S1 del 04/03/2025 por 64,50 USD es válida, con base en la evidencia disponible. Consta el recibo de la venta [E1] y que el monto pactado coincide con el cobrado [E2]. Los términos fueron aceptados [E3] y obran mensajes con el cliente [E4]. Esta documentación se presenta conforme a la definición de contracargo [N1] y a la revisión prevista para transacciones reclamadas [N8].",
+          "en": "We maintain that transaction MANUAL-S1 dated 2025-03-04 for 64.50 USD is valid, based on the available evidence. The sales receipt is on file [E1], and the agreed amount matches the amount charged [E2]. The terms were accepted [E3], and messages with the customer are on record [E4]. This documentation is submitted in accordance with the definition of chargeback [N1] and the review required for disputed transactions [N8]."
         }
       }
     },
     {
-      "n": 13,
-      "hora": "2026-12-22T19:11:40.920+00:00",
+      "n": 12,
+      "hora": "2026-12-22T19:32:54.783+00:00",
       "nodo": "pausa",
       "tipo": "humano",
       "es": "En pausa: espera la decisión de una persona",

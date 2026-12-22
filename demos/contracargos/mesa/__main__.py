@@ -29,7 +29,12 @@ from .api import app  # noqa: E402
 from .grafo import construir  # noqa: E402
 from .modelo import ClaudeCLI  # noqa: E402
 
-CASOS = {c["id"]: c for c in json.loads((DATOS / "casos.json").read_text(encoding="utf-8"))}
+PUBLICADOS = {c["id"]: c for c in json.loads((DATOS / "casos.json").read_text(encoding="utf-8"))}
+CASOS = PUBLICADOS | {c["id"]: c for c in json.loads((DATOS / "casos_nuevos.json").read_text(encoding="utf-8"))}
+HUELLAS = (
+    "datos/reglas.json", "datos/casos.json", "datos/casos_nuevos.json", "datos/normas.json", "evaluacion/esperados.json", "evaluacion/esperados_nuevos.json",
+    "mesa/grafo.py", "mesa/controles.py", "mesa/normas.py", "mesa/reglas.py",
+)
 
 
 def huella(ruta: Path) -> str:
@@ -71,7 +76,7 @@ def traza(caso: dict, hoy: str, estado, proveedor, detector: bool) -> dict:
         "meta": {
             "caso": caso["id"], "grabado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "proveedor": proveedor.nombre, "modelos": modelos,
             "hoy": hoy, "detector": detector,
-            "sha256": {n: huella(RAIZ / n) for n in ("datos/reglas.json", "datos/casos.json", "datos/normas.json", "evaluacion/esperados.json", "mesa/grafo.py", "mesa/controles.py")},
+            "sha256": {n: huella(RAIZ / n) for n in HUELLAS},
             "espera_decision": bool(estado.interrupts), "siguiente": list(estado.next),
         },
         "reclamo": v["reclamo"], "plan": v["plan"], "evidencia": v["evidencia"], "senales": v["senales"], "hallazgos": v["hallazgos"],
@@ -80,15 +85,20 @@ def traza(caso: dict, hoy: str, estado, proveedor, detector: bool) -> dict:
     }
 
 
-def pedir_decision(grafo, hilo) -> None:
-    print("\nUna persona decide: aprobar, corregir o derivar")
-    accion = input("> ").strip().lower()
-    r = {"accion": accion}
-    if accion == "corregir":
-        r["texto"] = input("Texto corregido: ")
-    if accion == "derivar":
-        r["nota"] = input("Motivo: ")
-    grafo.invoke(Command(resume=r), hilo)
+def pedir_decision(borrador: dict | None) -> dict | None:
+    """Pregunta hasta tener una decisión válida. None si se cierra la entrada."""
+    opciones = ["aprobar", "corregir", "derivar"] if borrador else ["corregir", "derivar"]
+    try:
+        while (accion := input(f"\nDecide: {', '.join(opciones)}\n> ").strip().lower()) not in opciones:
+            print(f"«{accion}» no es una opción.")
+        if accion == "aprobar":
+            return {"accion": accion}
+        campo, pregunta = ("texto", "Texto corregido: ") if accion == "corregir" else ("nota", "Motivo: ")
+        while not (valor := input(pregunta).strip()):
+            print("No puede quedar vacío.")
+        return {"accion": accion, campo: valor}
+    except EOFError:
+        return None
 
 
 def main() -> None:
@@ -106,7 +116,7 @@ def main() -> None:
     if a.accion == "api":
         uvicorn.run(app, host="127.0.0.1", port=8088)
         return
-    elegidos = a.casos or list(CASOS)
+    elegidos = a.casos or list(PUBLICADOS)
     if any(c not in CASOS for c in elegidos) or (a.accion == "correr" and len(elegidos) != 1):
         sys.exit(f"Elige un caso de: {', '.join(CASOS)}")
     proveedor = ClaudeCLI(a.modelo)
@@ -125,7 +135,11 @@ def main() -> None:
                 (Path(a.salida) / f"{c}.json").write_text(json.dumps(t, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             else:
                 print("\n" + (t["borrador"]["es"] if t["borrador"] else "Sin borrador: no pasó los controles."))
-                pedir_decision(grafo, hilo)
+                decision = pedir_decision(t["borrador"])
+                if decision is None:
+                    print("\nSin decisión: el caso queda en pausa y no se registra nada.")
+                    return
+                grafo.invoke(Command(resume=decision), hilo)
                 print("  " + grafo.get_state(hilo).values["bitacora"][-1]["es"])
 
 

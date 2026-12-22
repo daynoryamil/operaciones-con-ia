@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "caso": "N4",
+    "grabado": "2026-12-22T19:34:23+00:00",
+    "proveedor": "claude-cli",
+    "modelos": [
+      "claude-haiku-5-5"
+    ],
+    "hoy": "2025-02-03",
+    "detector": true,
+    "sha256": {
+      "datos/reglas.json": "37d389a1402eae6f",
+      "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/casos_nuevos.json": "c12ace7cea73bf2a",
+      "datos/normas.json": "9c7e0d509a7b3b1c",
+      "evaluacion/esperados.json": "176228c8afc06f2d",
+      "evaluacion/esperados_nuevos.json": "3a69902f4599fde2",
+      "mesa/grafo.py": "f067353f645fec68",
+      "mesa/controles.py": "9f291db7893484ab",
+      "mesa/normas.py": "e94bc3fbea497a14",
+      "mesa/reglas.py": "cb61518a8971d60d"
+    },
+    "espera_decision": true,
+    "siguiente": [
+      "n_pausa"
+    ]
+  },
+  "reclamo": "Pagué el pedido y todavía no lo recibí.",
+  "plan": {
+    "elegidas": [
+      "entrega",
+      "comercio"
+    ],
+    "agregadas_por_regla": [],
+    "rechazadas": [],
+    "motivos": {
+      "entrega": "Obtener guía de rastreo, confirmación y firma de recepción",
+      "comercio": "Revisar mensajes con el cliente sobre el pedido no recibido"
+    },
+    "busqueda_norma": "contracargo mercancía no recibida reglas evidencia"
+  },
+  "evidencia": {
+    "rastreo": "no",
+    "entrega": "no",
+    "firma": "si",
+    "comunicacion": "no"
+  },
+  "senales": {},
+  "hallazgos": [],
+  "cuarentena": [],
+  "decision": {
+    "recomendacion": "pedir",
+    "regla": "R11",
+    "presentes": [
+      "firma"
+    ],
+    "faltantes": [
+      "entrega"
+    ],
+    "adversas": [],
+    "dias_restantes": 4
+  },
+  "normas": [
+    {
+      "id": "N8",
+      "puntaje": 2.465
+    },
+    {
+      "id": "N7",
+      "puntaje": 1.828
+    },
+    {
+      "id": "N2",
+      "puntaje": 1.806
+    }
+  ],
+  "borrador": {
+    "es": "Solicitamos a su comercio remitir la evidencia de entrega confirmada de la operación CB-2025-01860 del 21/01/2025 por 362,76 USD, que el titular señala como no recibida. El expediente cuenta con la firma de recepción [E3], pero no incluye la guía de rastreo [E1], la confirmación de entrega [E2] ni los mensajes con el cliente [E4]. De acuerdo con [N2] y [N8], la operación debe revisarse para demostrar que fue registrada y autenticada; a la fecha, la autenticación no está comprobada en el expediente. Quedamos a la espera de la documentación para continuar la revisión.",
+    "en": "We request that your business provide confirmed delivery evidence for transaction CB-2025-01860 dated 2025-01-21 for 362.76 USD, which the cardholder states was not received. The file includes the signed proof of receipt [E3], but does not include the tracking record [E1], the delivery confirmation [E2], or the customer messages [E4]. Under [N2] and [N8], the transaction must be reviewed to demonstrate that it was registered and authenticated; as of now, authentication is not verified in the file. We await the documentation to continue the review."
+  },
+  "bitacora": [
+    {
+      "n": 1,
+      "hora": "2026-12-22T19:34:04.844+00:00",
+      "nodo": "enmascarar",
+      "tipo": "codigo",
+      "es": "Sin datos de tarjeta en el reclamo",
+      "en": "No card data in the claim",
+      "ms": 0,
+      "datos": {
+        "ocultos": {
+          "tarjeta": 0,
+          "vencimiento": 0,
+          "codigo": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "hora": "2026-12-22T19:34:09.778+00:00",
+      "nodo": "planificar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 3969,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1162,
+        "tokens_salida": 444,
+        "mensaje": "Motivo del contracargo: El titular dice que no recibió lo que compró.\n\nEvidencias que usan las reglas para este motivo:\n- Guía de rastreo\n- Entrega confirmada\n- Firma de recepción\n- Mensajes con el cliente\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nPagué el pedido y todavía no lo recibí.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"entrega\",\"motivo\":\"Obtener guía de rastreo, confirmación y firma de recepción\"},{\"sistema\":\"comercio\",\"motivo\":\"Revisar mensajes con el cliente sobre el pedido no recibido\"}],\"busqueda_norma\":\"contracargo mercancía no recibida reglas evidencia\"}"
+      }
+    },
+    {
+      "n": 3,
+      "hora": "2026-12-22T19:34:09.778+00:00",
+      "nodo": "planificar",
+      "tipo": "codigo",
+      "es": "El agente elige 2 sistemas",
+      "en": "The agent picks 2 systems",
+      "ms": 0,
+      "datos": {
+        "elegidas": [
+          "entrega",
+          "comercio"
+        ],
+        "agregadas_por_regla": [],
+        "rechazadas": [],
+        "motivos": {
+          "entrega": "Obtener guía de rastreo, confirmación y firma de recepción",
+          "comercio": "Revisar mensajes con el cliente sobre el pedido no recibido"
+        },
+        "busqueda_norma": "contracargo mercancía no recibida reglas evidencia"
+      }
+    },
+    {
+      "n": 4,
+      "hora": "2026-12-22T19:34:09.783+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Entrega respondió",
+      "en": "Delivery answered",
+      "ms": 3,
+      "datos": {
+        "sistema": "entrega",
+        "ruta": "/entrega/envios/CB-2025-01860",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2025-01860",
+          "con_rastreo": false,
+          "entrega": "sin_confirmar",
+          "con_firma": true,
+          "documentos": [
+            {
+              "id": "D1",
+              "titulo": "Historial de la guía",
+              "texto": "Sin guía emitida. Entrega sin confirmar. Hay firma de recepción."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 5,
+      "hora": "2026-12-22T19:34:09.786+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Comercio respondió",
+      "en": "Merchant answered",
+      "ms": 3,
+      "datos": {
+        "sistema": "comercio",
+        "ruta": "/comercio/expedientes/CB-2025-01860",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2025-01860",
+          "recibo_disponible": false,
+          "monto_recibo": null,
+          "comunicacion_con_cliente": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 6,
+      "hora": "2026-12-22T19:34:13.730+00:00",
+      "nodo": "leer",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2992,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1208,
+        "tokens_salida": 332,
+        "mensaje": "Motivo: El titular dice que no recibió lo que compró.\n\nEvidencia según los sistemas:\n- rastreo: Guía de rastreo = no\n- entrega: Entrega confirmada = no\n- firma: Firma de recepción = si\n- comunicacion: Mensajes con el cliente = no\n\nSistemas sin consultar: ventas, autorizacion\n\n<documento id=\"D1\" titulo=\"Historial de la guía\">\nSin guía emitida. Entrega sin confirmar. Hay firma de recepción.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
+      }
+    },
+    {
+      "n": 7,
+      "hora": "2026-12-22T19:34:13.730+00:00",
+      "nodo": "leer",
+      "tipo": "codigo",
+      "es": "Los documentos no contradicen a los sistemas",
+      "en": "The documents do not contradict the systems",
+      "ms": 0,
+      "datos": {
+        "hallazgos": [],
+        "descartados": [],
+        "consulta_extra": []
+      }
+    },
+    {
+      "n": 8,
+      "hora": "2026-12-22T19:34:13.732+00:00",
+      "nodo": "evaluar",
+      "tipo": "codigo",
+      "es": "Pedir evidencia: Hay indicios, pero falta evidencia y queda tiempo.",
+      "en": "Request evidence: There is some support, but evidence is missing and there is time.",
+      "ms": 0,
+      "datos": {
+        "entrada": {
+          "codigo": "13.1",
+          "evidencia": {
+            "rastreo": "no",
+            "entrega": "no",
+            "firma": "si",
+            "comunicacion": "no"
+          },
+          "senales": {},
+          "dias_transcurridos": 6
+        },
+        "salida": {
+          "recomendacion": "pedir",
+          "regla": "R11",
+          "presentes": [
+            "firma"
+          ],
+          "faltantes": [
+            "entrega"
+          ],
+          "adversas": [],
+          "dias_restantes": 4
+        }
+      }
+    },
+    {
+      "n": 9,
+      "hora": "2026-12-22T19:34:13.733+00:00",
+      "nodo": "normas",
+      "tipo": "codigo",
+      "es": "3 fragmentos de norma encontrados",
+      "en": "3 regulation excerpts found",
+      "ms": 0,
+      "datos": {
+        "consulta": "contracargo El titular dice que no recibió lo que compró contracargo mercancía no recibida reglas evidencia",
+        "resultados": [
+          {
+            "id": "N8",
+            "puntaje": 2.465
+          },
+          {
+            "id": "N7",
+            "puntaje": 1.828
+          },
+          {
+            "id": "N2",
+            "puntaje": 1.806
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "hora": "2026-12-22T19:34:23.242+00:00",
+      "nodo": "redactar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 8771,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1794,
+        "tokens_salida": 1750,
+        "mensaje": "Tipo de borrador: Mensaje al comercio que pide la evidencia faltante, sin afirmar todavía nada sobre el resultado.\n\nMotivo del contracargo: El titular dice que no recibió lo que compró.\nOperación CB-2025-01860 del 2025-01-21 por 362.76 USD.\nRecomendación fijada por las reglas: Pedir evidencia. Razón: Hay indicios, pero falta evidencia y queda tiempo.\nEvidencia faltante: Entrega confirmada\nAutenticación comprobada: no\nAvisos: ninguno\n\nEvidencia:\n[E1] Guía de rastreo: no está\n[E2] Entrega confirmada: no está\n[E3] Firma de recepción: está\n[E4] Mensajes con el cliente: no está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19 (ámbito: contracargo): «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N7] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 18 (ámbito: contracargo): «La EATE que realice el procesamiento y administración de tarjetas asociadas a marcas internacionales de tarjetas electrónicas, debe cumplir con las normas y regulaciones establecidas por éstas, para la aceptación de transacciones de las mismas en POS de los aceptantes y cajeros automáticos.»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h (ámbito: contracargo): «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»",
+        "respuesta_cruda": "{\"es\":\"Solicitamos a su comercio remitir la evidencia de entrega confirmada de la operación CB-2025-01860 del 2025-01-21 por 362.76 USD, que el titular señala como no recibida. El expediente cuenta con la firma de recepción [E3], pero no incluye la guía de rastreo [E1], la confirmación de entrega [E2] ni los mensajes con el cliente [E4]. De acuerdo con [N2] y [N8], la operación debe revisarse para demostrar que fue registrada y autenticada; a la fecha, la autenticación no está comprobada en el expediente. Quedamos a la espera de la documentación para continuar la revisión.\",\"en\":\"We request that your business provide confirmed delivery evidence for transaction CB-2025-01860 dated 2025-01-21 for 362.76 USD, which the cardholder states was not received. The file includes the signed proof of receipt [E3], but does not include the tracking record [E1], the delivery confirmation [E2], or the customer messages [E4]. Under [N2] and [N8], the transaction must be reviewed to demonstrate that it was registered and authenticated; as of now, authentication is not verified in the file. We await the documentation to continue the review.\"}"
+      }
+    },
+    {
+      "n": 11,
+      "hora": "2026-12-22T19:34:23.245+00:00",
+      "nodo": "validar",
+      "tipo": "codigo",
+      "es": "Borrador aceptado por los controles",
+      "en": "Draft passed the checks",
+      "ms": 0,
+      "datos": {
+        "fallos": [],
+        "intento": 1,
+        "borrador": {
+          "es": "Solicitamos a su comercio remitir la evidencia de entrega confirmada de la operación CB-2025-01860 del 21/01/2025 por 362,76 USD, que el titular señala como no recibida. El expediente cuenta con la firma de recepción [E3], pero no incluye la guía de rastreo [E1], la confirmación de entrega [E2] ni los mensajes con el cliente [E4]. De acuerdo con [N2] y [N8], la operación debe revisarse para demostrar que fue registrada y autenticada; a la fecha, la autenticación no está comprobada en el expediente. Quedamos a la espera de la documentación para continuar la revisión.",
+          "en": "We request that your business provide confirmed delivery evidence for transaction CB-2025-01860 dated 2025-01-21 for 362.76 USD, which the cardholder states was not received. The file includes the signed proof of receipt [E3], but does not include the tracking record [E1], the delivery confirmation [E2], or the customer messages [E4]. Under [N2] and [N8], the transaction must be reviewed to demonstrate that it was registered and authenticated; as of now, authentication is not verified in the file. We await the documentation to continue the review."
+        }
+      }
+    },
+    {
+      "n": 12,
+      "hora": "2026-12-22T19:34:23.245+00:00",
+      "nodo": "pausa",
+      "tipo": "humano",
+      "es": "En pausa: espera la decisión de una persona",
+      "en": "Paused: waiting for a person's decision",
+      "ms": 0,
+      "datos": {}
+    }
+  ]
+}

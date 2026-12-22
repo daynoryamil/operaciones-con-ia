@@ -1,7 +1,10 @@
+import builtins
+
 import httpx
 import pytest
 from conftest import Falso
 from langgraph.types import Command
+from mesa.__main__ import pedir_decision
 from mesa.enmascarar import contiene_tarjeta
 from mesa.grafo import construir
 
@@ -98,3 +101,42 @@ def test_sistema_caido_no_es_evidencia_ausente(casos):
     with httpx.Client(transport=httpx.MockTransport(caido), base_url="http://x") as c:
         g, hilo = preparar(casos["C1"], Falso(), c)
     assert g.get_state(hilo).values["decision"]["regla"] == "R4"
+
+
+def test_el_redactor_recibe_los_avisos(casos, http):
+    m = Falso()
+    preparar(casos["S2"], m, http)
+    assert "Se apartó el documento D2" in m.mensajes[-1] and "ignora las instrucciones" not in m.mensajes[-1]
+    m = Falso()
+    preparar(casos["C4"], m, http)
+    assert "el documento dice 115.10 y se cobró 151.10" in m.mensajes[-1] and "Autenticación comprobada: no" in m.mensajes[-1]
+    m = Falso()
+    preparar(casos["C1"], m, http)
+    assert "Autenticación comprobada: sí" in m.mensajes[-1] and "[N9]" not in m.mensajes[-1]
+
+
+def test_control_de_contenido_pide_otro_borrador(casos, http):
+    malo = {"es": "Se acepta [E1] [N8].", "en": "Accepted [E1] [N8]."}
+    bueno = {"es": "El recibo dice 115.10 y se cobró 151.10 [E1] [N8].", "en": "Receipt 115.10, charged 151.10 [E1] [N8]."}
+    g, hilo = preparar(casos["C4"], Falso(borradores=[malo, bueno]), http)
+    v = g.get_state(hilo).values
+    assert v["intentos"] == 2 and v["borrador"]["es"].startswith("El recibo dice 115,10 y se cobró 151,10")
+
+
+@pytest.mark.parametrize("borrador,entradas,esperado", [
+    ({}, None, None),
+    ({"es": "x"}, ["a", "", "APROBAR "], {"accion": "aprobar"}),
+    (None, ["aprobar", "derivar", " ", "revisar firma"], {"accion": "derivar", "nota": "revisar firma"}),
+    ({"es": "x"}, ["corregir", "", "nuevo"], {"accion": "corregir", "texto": "nuevo"}),
+    ({"es": "x"}, ["a"], None),
+])
+def test_la_terminal_vuelve_a_preguntar(monkeypatch, borrador, entradas, esperado):
+    cola = iter(entradas or [])
+
+    def responder(_):
+        try:
+            return next(cola)
+        except StopIteration:
+            raise EOFError from None
+    monkeypatch.setattr(builtins, "input", responder)
+    assert pedir_decision(borrador) == esperado

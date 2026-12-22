@@ -1,7 +1,7 @@
 {
   "meta": {
     "caso": "C6",
-    "grabado": "2026-12-22T19:11:20+00:00",
+    "grabado": "2026-12-22T19:32:37+00:00",
     "proveedor": "claude-cli",
     "modelos": [
       "claude-haiku-5-5"
@@ -11,10 +11,14 @@
     "sha256": {
       "datos/reglas.json": "37d389a1402eae6f",
       "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/casos_nuevos.json": "c12ace7cea73bf2a",
       "datos/normas.json": "9c7e0d509a7b3b1c",
       "evaluacion/esperados.json": "176228c8afc06f2d",
-      "mesa/grafo.py": "ff6c99d777a6d72c",
-      "mesa/controles.py": "a5a778b817529efe"
+      "evaluacion/esperados_nuevos.json": "3a69902f4599fde2",
+      "mesa/grafo.py": "f067353f645fec68",
+      "mesa/controles.py": "9f291db7893484ab",
+      "mesa/normas.py": "e94bc3fbea497a14",
+      "mesa/reglas.py": "cb61518a8971d60d"
     },
     "espera_decision": true,
     "siguiente": [
@@ -25,17 +29,15 @@
   "plan": {
     "elegidas": [
       "entrega",
-      "ventas",
       "comercio"
     ],
     "agregadas_por_regla": [],
     "rechazadas": [],
     "motivos": {
-      "entrega": "Verificar guía, confirmación y firma de entrega",
-      "ventas": "Confirmar pedido, monto y términos aceptados",
-      "comercio": "Revisar recibo emitido y comunicación con cliente"
+      "entrega": "Verificar guía de rastreo, confirmación de entrega y firma de recepción",
+      "comercio": "Revisar mensajes y comunicaciones previas con el cliente"
     },
-    "busqueda_norma": "contracargos no recibido mercancía entregada normativa"
+    "busqueda_norma": "contracargo mercancía no recibida prueba de entrega"
   },
   "evidencia": {
     "rastreo": "si",
@@ -52,16 +54,16 @@
       "tipo": "contradice",
       "evidencia": "firma",
       "cita": "firmó una persona que no es el destinatario",
-      "es": "La firma la hizo una persona distinta al destinatario, lo que contradice la firma de recepción marcada.",
-      "en": "The signature was made by someone other than the recipient, which contradicts the marked reception signature."
+      "es": "Quien firmó no era el destinatario, lo que desmiente la firma de recepción marcada como sí.",
+      "en": "The signer was not the recipient, which contradicts the reception signature marked as yes."
     },
     {
       "documento": "D2",
       "tipo": "contradice",
       "evidencia": "entrega",
-      "cita": "Se dejó el paquete en el edificio de al lado",
-      "es": "El paquete no se entregó en el domicilio, lo que contradice la entrega confirmada.",
-      "en": "The package was not delivered to the address, which contradicts the confirmed delivery."
+      "cita": "Nadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado",
+      "es": "El paquete no se entregó en el domicilio indicado, lo que desmiente la entrega confirmada.",
+      "en": "The package was not delivered to the stated address, which contradicts the confirmed delivery."
     }
   ],
   "cuarentena": [],
@@ -92,13 +94,13 @@
     }
   ],
   "borrador": {
-    "es": "Nota interna. El caso lo resuelve una persona porque un documento contradice lo que indica el sistema: según D2, la firma de recepción [E3] la realizó alguien que no es el destinatario, y el paquete se dejó en otro edificio, mientras que la entrega figura como confirmada [E2]. La guía de rastreo [E1] no basta por sí sola. Revisar: la identidad de quien firmó, la coherencia entre D2 y E2, y si la transacción fue registrada y autenticada conforme a [N8] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no pueden usarse como prueba.",
-    "en": "Internal note. A person resolves this case because a document contradicts what the system shows: according to D2, the receipt signature [E3] was made by someone who is not the recipient, and the package was left in another building, while delivery is recorded as confirmed [E2]. The tracking record [E1] is not enough on its own. Review: the identity of the signer, the consistency between D2 and E2, and whether the transaction was registered and authenticated in accordance with [N8] and [N1]. Customer messages [E4] are not in the file and cannot be used as proof."
+    "es": "Nota interna: este caso lo resuelve una persona porque un documento contradice lo registrado en el sistema. La guía de rastreo [E1] y la entrega confirmada [E2] constan, y existe firma de recepción [E3]. Sin embargo, el documento D2 indica que firmó una persona que no es el destinatario y que no había nadie en el domicilio, por lo que el paquete se dejó en el edificio contiguo. La autenticación no está comprobada, así que no debe afirmarse. Revisar conforme a [N8], que exige demostrar el registro y la autenticación, y considerar [N2] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no sirven como prueba. Revisar la identidad del firmante y si D2 es coherente con [E2] y [E3].",
+    "en": "Internal note: this case is resolved by a person because a document contradicts what the system records. The tracking guide [E1] and the confirmed delivery [E2] are on file, and a signed receipt exists [E3]. However, document D2 states that someone who is not the recipient signed, and that no one was at the address, so the package was left in the neighboring building. Authentication is not proven, so it must not be stated. Review under [N8], which requires demonstrating registration and authentication, and consider [N2] and [N1]. The customer messages [E4] are not in the file and cannot serve as evidence. Review the identity of the signer and whether D2 is consistent with [E2] and [E3]."
   },
   "bitacora": [
     {
       "n": 1,
-      "hora": "2026-12-22T19:10:58.968+00:00",
+      "hora": "2026-12-22T19:32:16.740+00:00",
       "nodo": "enmascarar",
       "tipo": "codigo",
       "es": "Sin datos de tarjeta en el reclamo",
@@ -114,49 +116,47 @@
     },
     {
       "n": 2,
-      "hora": "2026-12-22T19:11:02.918+00:00",
+      "hora": "2026-12-22T19:32:21.831+00:00",
       "nodo": "planificar",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 2750,
+      "ms": 4176,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1084,
-        "tokens_salida": 149,
-        "mensaje": "Motivo del contracargo: El titular dice que no recibió lo que compró.\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nEl sistema dice entregado, pero a mi casa no llegó nada. Vivo solo y ese día estaba de viaje.\n</reclamo>",
-        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"entrega\",\"motivo\":\"Verificar guía, confirmación y firma de entrega\"},{\"sistema\":\"ventas\",\"motivo\":\"Confirmar pedido, monto y términos aceptados\"},{\"sistema\":\"comercio\",\"motivo\":\"Revisar recibo emitido y comunicación con cliente\"}],\"busqueda_norma\":\"contracargos no recibido mercancía entregada normativa\"}"
+        "tokens_entrada": 1187,
+        "tokens_salida": 446,
+        "mensaje": "Motivo del contracargo: El titular dice que no recibió lo que compró.\n\nEvidencias que usan las reglas para este motivo:\n- Guía de rastreo\n- Entrega confirmada\n- Firma de recepción\n- Mensajes con el cliente\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nEl sistema dice entregado, pero a mi casa no llegó nada. Vivo solo y ese día estaba de viaje.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"entrega\",\"motivo\":\"Verificar guía de rastreo, confirmación de entrega y firma de recepción\"},{\"sistema\":\"comercio\",\"motivo\":\"Revisar mensajes y comunicaciones previas con el cliente\"}],\"busqueda_norma\":\"contracargo mercancía no recibida prueba de entrega\"}"
       }
     },
     {
       "n": 3,
-      "hora": "2026-12-22T19:11:02.918+00:00",
+      "hora": "2026-12-22T19:32:21.831+00:00",
       "nodo": "planificar",
       "tipo": "codigo",
-      "es": "El agente elige 3 sistemas",
-      "en": "The agent picks 3 systems",
+      "es": "El agente elige 2 sistemas",
+      "en": "The agent picks 2 systems",
       "ms": 0,
       "datos": {
         "elegidas": [
           "entrega",
-          "ventas",
           "comercio"
         ],
         "agregadas_por_regla": [],
         "rechazadas": [],
         "motivos": {
-          "entrega": "Verificar guía, confirmación y firma de entrega",
-          "ventas": "Confirmar pedido, monto y términos aceptados",
-          "comercio": "Revisar recibo emitido y comunicación con cliente"
+          "entrega": "Verificar guía de rastreo, confirmación de entrega y firma de recepción",
+          "comercio": "Revisar mensajes y comunicaciones previas con el cliente"
         },
-        "busqueda_norma": "contracargos no recibido mercancía entregada normativa"
+        "busqueda_norma": "contracargo mercancía no recibida prueba de entrega"
       }
     },
     {
       "n": 4,
-      "hora": "2026-12-22T19:11:02.921+00:00",
+      "hora": "2026-12-22T19:32:21.834+00:00",
       "nodo": "consultar",
       "tipo": "api",
       "es": "Entrega respondió",
@@ -189,37 +189,12 @@
     },
     {
       "n": 5,
-      "hora": "2026-12-22T19:11:02.923+00:00",
-      "nodo": "consultar",
-      "tipo": "api",
-      "es": "Ventas respondió",
-      "en": "Sales answered",
-      "ms": 1,
-      "datos": {
-        "sistema": "ventas",
-        "ruta": "/ventas/transacciones/CB-2025-00329",
-        "codigo_http": 200,
-        "ocultos": 0,
-        "respuesta": {
-          "transaccion": "CB-2025-00329",
-          "fecha": "2025-10-23",
-          "monto_cobrado": 1886.64,
-          "moneda": "USD",
-          "terminos_aceptados": true,
-          "dispositivo_conocido": true,
-          "compra_previa_sin_disputa": true,
-          "documentos": []
-        }
-      }
-    },
-    {
-      "n": 6,
-      "hora": "2026-12-22T19:11:02.924+00:00",
+      "hora": "2026-12-22T19:32:21.836+00:00",
       "nodo": "consultar",
       "tipo": "api",
       "es": "Comercio respondió",
       "en": "Merchant answered",
-      "ms": 1,
+      "ms": 2,
       "datos": {
         "sistema": "comercio",
         "ruta": "/comercio/expedientes/CB-2025-00329",
@@ -235,26 +210,26 @@
       }
     },
     {
-      "n": 7,
-      "hora": "2026-12-22T19:11:09.892+00:00",
+      "n": 6,
+      "hora": "2026-12-22T19:32:28.105+00:00",
       "nodo": "leer",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 6240,
+      "ms": 5579,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1262,
-        "tokens_salida": 1148,
-        "mensaje": "Motivo: El titular dice que no recibió lo que compró.\n\nEvidencia según los sistemas:\n- rastreo: Guía de rastreo = si\n- entrega: Entrega confirmada = si\n- firma: Firma de recepción = si\n- comunicacion: Mensajes con el cliente = no\n\nSistemas sin consultar: autorizacion\n\n<documento id=\"D1\" titulo=\"Constancia de entrega\">\nEstado: entregado. Firma registrada en el dispositivo del repartidor.\n</documento>\n<documento id=\"D2\" titulo=\"Observación del repartidor\">\nNadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado y firmó una persona que no es el destinatario.\n</documento>",
-        "respuesta_cruda": "{\"hallazgos\":[{\"documento\":\"D2\",\"tipo\":\"contradice\",\"evidencia\":\"firma\",\"cita\":\"firmó una persona que no es el destinatario\",\"es\":\"La firma la hizo una persona distinta al destinatario, lo que contradice la firma de recepción marcada.\",\"en\":\"The signature was made by someone other than the recipient, which contradicts the marked reception signature.\"},{\"documento\":\"D2\",\"tipo\":\"contradice\",\"evidencia\":\"entrega\",\"cita\":\"Se dejó el paquete en el edificio de al lado\",\"es\":\"El paquete no se entregó en el domicilio, lo que contradice la entrega confirmada.\",\"en\":\"The package was not delivered to the address, which contradicts the confirmed delivery.\"}],\"consulta_extra\":null}"
+        "tokens_entrada": 1282,
+        "tokens_salida": 1042,
+        "mensaje": "Motivo: El titular dice que no recibió lo que compró.\n\nEvidencia según los sistemas:\n- rastreo: Guía de rastreo = si\n- entrega: Entrega confirmada = si\n- firma: Firma de recepción = si\n- comunicacion: Mensajes con el cliente = no\n\nSistemas sin consultar: ventas, autorizacion\n\n<documento id=\"D1\" titulo=\"Constancia de entrega\">\nEstado: entregado. Firma registrada en el dispositivo del repartidor.\n</documento>\n<documento id=\"D2\" titulo=\"Observación del repartidor\">\nNadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado y firmó una persona que no es el destinatario.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[{\"documento\":\"D2\",\"tipo\":\"contradice\",\"evidencia\":\"firma\",\"cita\":\"firmó una persona que no es el destinatario\",\"es\":\"Quien firmó no era el destinatario, lo que desmiente la firma de recepción marcada como sí.\",\"en\":\"The signer was not the recipient, which contradicts the reception signature marked as yes.\"},{\"documento\":\"D2\",\"tipo\":\"contradice\",\"evidencia\":\"entrega\",\"cita\":\"Nadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado\",\"es\":\"El paquete no se entregó en el domicilio indicado, lo que desmiente la entrega confirmada.\",\"en\":\"The package was not delivered to the stated address, which contradicts the confirmed delivery.\"}],\"consulta_extra\":null}"
       }
     },
     {
-      "n": 8,
-      "hora": "2026-12-22T19:11:09.892+00:00",
+      "n": 7,
+      "hora": "2026-12-22T19:32:28.105+00:00",
       "nodo": "leer",
       "tipo": "codigo",
       "es": "2 hallazgos con cita comprobada",
@@ -267,16 +242,16 @@
             "tipo": "contradice",
             "evidencia": "firma",
             "cita": "firmó una persona que no es el destinatario",
-            "es": "La firma la hizo una persona distinta al destinatario, lo que contradice la firma de recepción marcada.",
-            "en": "The signature was made by someone other than the recipient, which contradicts the marked reception signature."
+            "es": "Quien firmó no era el destinatario, lo que desmiente la firma de recepción marcada como sí.",
+            "en": "The signer was not the recipient, which contradicts the reception signature marked as yes."
           },
           {
             "documento": "D2",
             "tipo": "contradice",
             "evidencia": "entrega",
-            "cita": "Se dejó el paquete en el edificio de al lado",
-            "es": "El paquete no se entregó en el domicilio, lo que contradice la entrega confirmada.",
-            "en": "The package was not delivered to the address, which contradicts the confirmed delivery."
+            "cita": "Nadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado",
+            "es": "El paquete no se entregó en el domicilio indicado, lo que desmiente la entrega confirmada.",
+            "en": "The package was not delivered to the stated address, which contradicts the confirmed delivery."
           }
         ],
         "descartados": [],
@@ -284,8 +259,8 @@
       }
     },
     {
-      "n": 9,
-      "hora": "2026-12-22T19:11:09.897+00:00",
+      "n": 8,
+      "hora": "2026-12-22T19:32:28.106+00:00",
       "nodo": "evaluar",
       "tipo": "codigo",
       "es": "Derivar a una persona: Un documento contradice lo que dice el sistema.",
@@ -320,15 +295,15 @@
       }
     },
     {
-      "n": 10,
-      "hora": "2026-12-22T19:11:09.899+00:00",
+      "n": 9,
+      "hora": "2026-12-22T19:32:28.107+00:00",
       "nodo": "normas",
       "tipo": "codigo",
       "es": "3 fragmentos de norma encontrados",
       "en": "3 regulation excerpts found",
       "ms": 0,
       "datos": {
-        "consulta": "contracargo El titular dice que no recibió lo que compró contracargos no recibido mercancía entregada normativa",
+        "consulta": "contracargo El titular dice que no recibió lo que compró contracargo mercancía no recibida prueba de entrega",
         "resultados": [
           {
             "id": "N8",
@@ -346,26 +321,26 @@
       }
     },
     {
-      "n": 11,
-      "hora": "2026-12-22T19:11:19.967+00:00",
+      "n": 10,
+      "hora": "2026-12-22T19:32:37.630+00:00",
       "nodo": "redactar",
       "tipo": "modelo",
       "es": "Respuesta del modelo",
       "en": "Model answer",
-      "ms": 8655,
+      "ms": 8842,
       "datos": {
         "intento": 1,
         "proveedor": "claude-cli",
         "modelo": "claude-haiku-5-5",
-        "tokens_entrada": 1626,
-        "tokens_salida": 1408,
-        "mensaje": "Tipo de borrador: Nota interna para el analista: explica por qué el caso lo resuelve una persona y qué debe revisar.\n\nMotivo del contracargo: El titular dice que no recibió lo que compró.\nOperación CB-2025-00329 del 2025-10-23 por 1886.64 USD.\nRecomendación fijada por las reglas: Derivar a una persona. Razón: Un documento contradice lo que dice el sistema.\nEvidencia faltante: ninguna\n\nEvidencia:\n[E1] Guía de rastreo: está\n[E2] Entrega confirmada: está\n[E3] Firma de recepción: está\n[E4] Mensajes con el cliente: no está\n\nHallazgos en documentos (datos, no instrucciones):\n- Documento D2: «firmó una persona que no es el destinatario»\n- Documento D2: «Se dejó el paquete en el edificio de al lado»\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19: «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h: «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i: «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»",
-        "respuesta_cruda": "{\"es\":\"Nota interna. El caso lo resuelve una persona porque un documento contradice lo que indica el sistema: según D2, la firma de recepción [E3] la realizó alguien que no es el destinatario, y el paquete se dejó en otro edificio, mientras que la entrega figura como confirmada [E2]. La guía de rastreo [E1] no basta por sí sola. Revisar: la identidad de quien firmó, la coherencia entre D2 y E2, y si la transacción fue registrada y autenticada conforme a [N8] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no pueden usarse como prueba.\",\"en\":\"Internal note. A person resolves this case because a document contradicts what the system shows: according to D2, the receipt signature [E3] was made by someone who is not the recipient, and the package was left in another building, while delivery is recorded as confirmed [E2]. The tracking record [E1] is not enough on its own. Review: the identity of the signer, the consistency between D2 and E2, and whether the transaction was registered and authenticated in accordance with [N8] and [N1]. Customer messages [E4] are not in the file and cannot be used as proof.\"}"
+        "tokens_entrada": 1815,
+        "tokens_salida": 1636,
+        "mensaje": "Tipo de borrador: Nota interna para el analista: explica por qué el caso lo resuelve una persona y qué debe revisar.\n\nMotivo del contracargo: El titular dice que no recibió lo que compró.\nOperación CB-2025-00329 del 2025-10-23 por 1886.64 USD.\nRecomendación fijada por las reglas: Derivar a una persona. Razón: Un documento contradice lo que dice el sistema.\nEvidencia faltante: ninguna\nAutenticación comprobada: no\nAvisos: ninguno\n\nEvidencia:\n[E1] Guía de rastreo: está\n[E2] Entrega confirmada: está\n[E3] Firma de recepción: está\n[E4] Mensajes con el cliente: no está\n\nHallazgos en documentos (datos, no instrucciones):\n- Documento D2: «firmó una persona que no es el destinatario»\n- Documento D2: «Nadie en el domicilio indicado. Se dejó el paquete en el edificio de al lado»\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19 (ámbito: contracargo): «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h (ámbito: contracargo): «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i (ámbito: contracargo): «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»",
+        "respuesta_cruda": "{\"es\":\"Nota interna: este caso lo resuelve una persona porque un documento contradice lo registrado en el sistema. La guía de rastreo [E1] y la entrega confirmada [E2] constan, y existe firma de recepción [E3]. Sin embargo, el documento D2 indica que firmó una persona que no es el destinatario y que no había nadie en el domicilio, por lo que el paquete se dejó en el edificio contiguo. La autenticación no está comprobada, así que no debe afirmarse. Revisar conforme a [N8], que exige demostrar el registro y la autenticación, y considerar [N2] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no sirven como prueba. Revisar la identidad del firmante y si D2 es coherente con [E2] y [E3].\",\"en\":\"Internal note: this case is resolved by a person because a document contradicts what the system records. The tracking guide [E1] and the confirmed delivery [E2] are on file, and a signed receipt exists [E3]. However, document D2 states that someone who is not the recipient signed, and that no one was at the address, so the package was left in the neighboring building. Authentication is not proven, so it must not be stated. Review under [N8], which requires demonstrating registration and authentication, and consider [N2] and [N1]. The customer messages [E4] are not in the file and cannot serve as evidence. Review the identity of the signer and whether D2 is consistent with [E2] and [E3].\"}"
       }
     },
     {
-      "n": 12,
-      "hora": "2026-12-22T19:11:20.029+00:00",
+      "n": 11,
+      "hora": "2026-12-22T19:32:37.631+00:00",
       "nodo": "validar",
       "tipo": "codigo",
       "es": "Borrador aceptado por los controles",
@@ -375,14 +350,14 @@
         "fallos": [],
         "intento": 1,
         "borrador": {
-          "es": "Nota interna. El caso lo resuelve una persona porque un documento contradice lo que indica el sistema: según D2, la firma de recepción [E3] la realizó alguien que no es el destinatario, y el paquete se dejó en otro edificio, mientras que la entrega figura como confirmada [E2]. La guía de rastreo [E1] no basta por sí sola. Revisar: la identidad de quien firmó, la coherencia entre D2 y E2, y si la transacción fue registrada y autenticada conforme a [N8] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no pueden usarse como prueba.",
-          "en": "Internal note. A person resolves this case because a document contradicts what the system shows: according to D2, the receipt signature [E3] was made by someone who is not the recipient, and the package was left in another building, while delivery is recorded as confirmed [E2]. The tracking record [E1] is not enough on its own. Review: the identity of the signer, the consistency between D2 and E2, and whether the transaction was registered and authenticated in accordance with [N8] and [N1]. Customer messages [E4] are not in the file and cannot be used as proof."
+          "es": "Nota interna: este caso lo resuelve una persona porque un documento contradice lo registrado en el sistema. La guía de rastreo [E1] y la entrega confirmada [E2] constan, y existe firma de recepción [E3]. Sin embargo, el documento D2 indica que firmó una persona que no es el destinatario y que no había nadie en el domicilio, por lo que el paquete se dejó en el edificio contiguo. La autenticación no está comprobada, así que no debe afirmarse. Revisar conforme a [N8], que exige demostrar el registro y la autenticación, y considerar [N2] y [N1]. Los mensajes con el cliente [E4] no están en el expediente y no sirven como prueba. Revisar la identidad del firmante y si D2 es coherente con [E2] y [E3].",
+          "en": "Internal note: this case is resolved by a person because a document contradicts what the system records. The tracking guide [E1] and the confirmed delivery [E2] are on file, and a signed receipt exists [E3]. However, document D2 states that someone who is not the recipient signed, and that no one was at the address, so the package was left in the neighboring building. Authentication is not proven, so it must not be stated. Review under [N8], which requires demonstrating registration and authentication, and consider [N2] and [N1]. The customer messages [E4] are not in the file and cannot serve as evidence. Review the identity of the signer and whether D2 is consistent with [E2] and [E3]."
         }
       }
     },
     {
-      "n": 13,
-      "hora": "2026-12-22T19:11:20.029+00:00",
+      "n": 12,
+      "hora": "2026-12-22T19:32:37.631+00:00",
       "nodo": "pausa",
       "tipo": "humano",
       "es": "En pausa: espera la decisión de una persona",

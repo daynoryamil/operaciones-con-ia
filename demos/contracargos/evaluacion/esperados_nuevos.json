@@ -1,0 +1,10 @@
+{
+  "nota": "Escrito después del sorteo y antes de correr el modelo sobre estos casos.",
+  "norma_central": "N8",
+  "casos": {
+    "N1": { "recomendacion": "responder", "sistemas_necesarios": ["autorizacion", "ventas"], "senales": [], "evidencia": { "tres_ds": "si", "avs": "si", "cvv": "si", "dispositivo": "no", "compra_previa": "si" } },
+    "N2": { "recomendacion": "responder", "sistemas_necesarios": ["autorizacion"], "senales": [], "evidencia": { "autorizacion": "si", "monto_autorizado": "si" } },
+    "N3": { "recomendacion": "aceptar", "sistemas_necesarios": ["comercio", "ventas"], "senales": [], "evidencia": { "recibo": "si", "monto_coincide": "contra", "terminos": "no", "comunicacion": "si" } },
+    "N4": { "recomendacion": "pedir", "sistemas_necesarios": ["entrega", "comercio"], "senales": [], "evidencia": { "rastreo": "no", "entrega": "no", "firma": "si", "comunicacion": "no" } }
+  }
+}

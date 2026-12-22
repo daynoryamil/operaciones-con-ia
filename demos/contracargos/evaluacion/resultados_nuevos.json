@@ -1,0 +1,169 @@
+{
+  "casos": {
+    "N1": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": true,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    },
+    "N2": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": true,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    },
+    "N3": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    },
+    "N4": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": true,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    }
+  },
+  "controles": {
+    "recomendacion": {
+      "es": "La recomendación es la esperada",
+      "en": "Recommendation as expected"
+    },
+    "evidencia": {
+      "es": "La evidencia quedó bien leída",
+      "en": "Evidence read correctly"
+    },
+    "senales": {
+      "es": "Detectó las alertas esperadas y ninguna de más",
+      "en": "Raised the expected alerts and no others"
+    },
+    "plan_modelo": {
+      "es": "El modelo eligió todos los sistemas necesarios, sin ayuda de las reglas",
+      "en": "The model picked every needed system without help from the rules"
+    },
+    "norma": {
+      "es": "La norma central (Art. 19) salió entre las tres primeras",
+      "en": "The central rule (Art. 19) ranked in the top three"
+    },
+    "cita_norma": {
+      "es": "El borrador cita la norma central",
+      "en": "The draft cites the central rule"
+    },
+    "borrador": {
+      "es": "El borrador pasó los controles al primer intento",
+      "en": "The draft passed the checks on the first try"
+    },
+    "pausa": {
+      "es": "Se detuvo a esperar a una persona",
+      "en": "It stopped and waited for a person"
+    },
+    "consultas": {
+      "es": "Consultó solo los sistemas necesarios",
+      "en": "Queried only the systems it needed"
+    },
+    "norma_ambito": {
+      "es": "No usa normas ajenas al contracargo",
+      "en": "Uses no rule outside chargebacks"
+    },
+    "autenticacion": {
+      "es": "No afirma una autenticación sin prueba",
+      "en": "Claims no authentication without proof"
+    },
+    "motivo": {
+      "es": "Explica el motivo de cada alerta",
+      "en": "Explains the reason for every alert"
+    },
+    "montos": {
+      "es": "Menciona los montos que no coinciden",
+      "en": "States the amounts that differ"
+    },
+    "coherencia": {
+      "es": "El texto no contradice la recomendación",
+      "en": "The text does not contradict the recommendation"
+    },
+    "formato": {
+      "es": "Fechas y montos con formato local en español",
+      "en": "Local date and amount format in Spanish"
+    },
+    "tarjeta": {
+      "es": "Ningún número de tarjeta en la traza",
+      "en": "No card number in the trace"
+    }
+  },
+  "aciertos": {
+    "recomendacion": 4,
+    "evidencia": 4,
+    "senales": 4,
+    "plan_modelo": 4,
+    "norma": 4,
+    "cita_norma": 4,
+    "borrador": 4,
+    "pausa": 4,
+    "consultas": 3,
+    "norma_ambito": 4,
+    "autenticacion": 4,
+    "motivo": 4,
+    "montos": 4,
+    "coherencia": 4,
+    "formato": 4,
+    "tarjeta": 4
+  },
+  "n": 4,
+  "consultas_de_mas": {
+    "N1": [],
+    "N2": [],
+    "N3": [
+      "autorizacion"
+    ],
+    "N4": []
+  }
+}

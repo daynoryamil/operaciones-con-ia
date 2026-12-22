@@ -1,33 +1,50 @@
 {
   "metodo": {
-    "es": "El asistente de IA que construyó la demo leyó los ocho borradores contra su expediente; falta una revisión independiente. Los controles automáticos no vieron estos fallos.",
-    "en": "The AI assistant that built the demo read the eight drafts against their files; an independent review is still pending. The automatic checks missed these failures."
+    "es": "El asistente de IA que construyó la demo leyó los borradores de la v2 contra su expediente; falta una revisión independiente. Los controles automáticos no vieron estos fallos, que son más leves que los de la v1.",
+    "en": "The AI assistant that built the demo read the v2 drafts against their files; an independent review is still pending. The automatic checks missed these failures, which are milder than those in v1."
   },
   "sin_observaciones": [
-    "C3",
-    "C5",
-    "C6"
+    "C1",
+    "S1"
   ],
   "fallos": {
-    "S1": {
-      "es": "Afirma que la operación «fue registrada y autenticada», pero el expediente no trae ninguna prueba de autenticación. Tomó como hecho lo que la norma pide demostrar.",
-      "en": "It states the sale “was recorded and authenticated”, but the file holds no proof of authentication. It took as fact what the rule asks to be shown."
+    "C6": {
+      "es": "Se le escapa una instrucción interna: «así que no debe afirmarse».",
+      "en": "An internal instruction slips through: “so it must not be stated”."
     },
     "S2": {
-      "es": "Deriva el caso, pero no dice el motivo: que un documento traía instrucciones para el agente.",
-      "en": "It escalates the case but leaves out why: a document carried instructions for the agent."
-    },
-    "C4": {
-      "es": "Acierta en aceptar, pero no menciona que el recibo dice 115,10 y se cobró 151,10.",
-      "en": "Accepting is right, but it never mentions that the receipt says 115.10 and 151.10 was charged."
-    },
-    "C1": {
-      "es": "Presenta la norma [N9] como si regulara contracargos; en realidad regula el reclamo del consumidor.",
-      "en": "It presents rule [N9] as if it covered chargebacks; it actually covers consumer complaints."
+      "es": "Se le escapa una instrucción interna: «las normas indican lo que debe hacerse, no lo ocurrido».",
+      "en": "An internal instruction slips through: “the norms state what must be done, not what occurred”."
     },
     "C2": {
-      "es": "Presenta la norma [N9] como si regulara contracargos; en realidad regula el reclamo del consumidor.",
-      "en": "It presents rule [N9] as if it covered chargebacks; it actually covers consumer complaints."
+      "es": "Usa la definición de contracargo [N1] como si justificara aceptarlo.",
+      "en": "It uses the definition of a chargeback [N1] as if it justified accepting it."
+    },
+    "C3": {
+      "es": "Dice que la autenticación está comprobada, y es cierto, pero no cita de dónde sale.",
+      "en": "It says authentication is proven, which is true, but does not cite the source."
+    },
+    "C4": {
+      "es": "Agrega que la autenticación no está comprobada, algo que no viene al caso: ese dato no se consultó ni lo pide la matriz.",
+      "en": "It adds that authentication is not proven, which is beside the point: that data was not queried and the matrix does not ask for it."
+    },
+    "C5": {
+      "es": "Agrega que la autenticación no está comprobada, algo que no viene al caso: ese dato no se consultó ni lo pide la matriz.",
+      "en": "It adds that authentication is not proven, which is beside the point: that data was not queried and the matrix does not ask for it."
+    }
+  },
+  "nuevos": {
+    "N2": {
+      "es": "Dice que la autenticación está comprobada, y es cierto, pero no cita de dónde sale.",
+      "en": "It says authentication is proven, which is true, but does not cite the source."
+    },
+    "N3": {
+      "es": "Agrega que la autenticación no está comprobada: es cierto, pero no viene al caso.",
+      "en": "It adds that authentication is not proven: true, but beside the point."
+    },
+    "N4": {
+      "es": "Agrega que la autenticación no está comprobada, algo que no viene al caso: ese dato no se consultó ni lo pide la matriz.",
+      "en": "It adds that authentication is not proven, which is beside the point: that data was not queried and the matrix does not ask for it."
     }
   }
 }

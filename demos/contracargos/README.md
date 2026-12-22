@@ -15,7 +15,7 @@ enmascarar → planificar → consultar → leer → evaluar → normas → reda
 - Todo texto se enmascara antes de llegar al modelo. El proveedor rechaza cualquier mensaje con un número de tarjeta.
 - Un documento con instrucciones para el agente se aparta y el caso va a una persona.
 - El modelo solo puede señalar una contradicción con una cita literal, que el código comprueba.
-- El borrador se rechaza si cita algo ajeno al expediente, inventa un monto o menciona un plazo. Tras dos rechazos, el caso va a una persona.
+- El borrador se rechaza si cita algo ajeno al expediente, inventa un monto, menciona un plazo o no pasa los controles de contenido. Tras dos rechazos, el caso va a una persona.
 - La pausa usa `interrupt()` de LangGraph: sin `resume` no existe decisión.
 
 ## Reproducir
@@ -31,7 +31,7 @@ node pruebas/paridad.mjs               # Python y navegador, 86.132 entradas (No
 .venv/bin/python -m mesa api           # API simuladas en http://127.0.0.1:8088/docs
 ```
 
-`correr` y `grabar` necesitan el CLI `claude` con sesión iniciada y consumen su cuota: 3 o 4 llamadas por caso. `llamadas.jsonl` las cuenta y corta en 80. Para usar otro modelo, implementa `Proveedor.completar` en `mesa/modelo.py`.
+`correr` y `grabar` necesitan el CLI `claude` con sesión iniciada y consumen su cuota: 3 o 4 llamadas por caso. `llamadas.jsonl` las cuenta y corta en 128. Para usar otro modelo, implementa `Proveedor.completar` en `mesa/modelo.py`.
 
 Reloj configurable: `--hoy AAAA-MM-DD`. El plazo interno está en `datos/reglas.json`.
 
@@ -39,7 +39,8 @@ Para regrabar y evaluar:
 
 ```bash
 .venv/bin/python -m mesa grabar
-.venv/bin/python evaluacion/evaluar.py
+.venv/bin/python -m mesa grabar N1 N2 N3 N4 --salida evaluacion/nuevos
+.venv/bin/python evaluacion/evaluar.py v2       # o nuevos, v1, v1-repeticion
 .venv/bin/python exportar.py /ruta/al/portafolio
 ```
 
@@ -47,33 +48,53 @@ Para regrabar y evaluar:
 
 ## Evaluación
 
-`evaluacion/esperados.json` se escribió antes de la primera corrida; cada traza guarda su huella. Se publica la primera corrida completa, sin elegir entre intentos. Antes hubo un ensayo de C6 para probar el grafo; después se agregó no releer documentos cuando una consulta extra no trae nuevos.
+Los borradores de la primera grabación (v1) tenían fallos que los controles no vieron. En la v2 se corrigieron las causas:
 
-| Control automático | Grabación | Repetición |
-|---|---|---|
-| Recomendación, evidencia y alertas esperadas | 8/8 | 8/8 |
-| El modelo eligió todos los sistemas necesarios | 8/8 | 8/8 |
-| Norma central entre las tres primeras y citada | 8/8 | 8/8 |
-| Borrador aceptado al primer intento | 8/8 | 8/8 |
-| Pausa humana y ninguna tarjeta en la traza | 8/8 | 8/8 |
+- El redactor recibe el ámbito de cada norma, y la búsqueda ya no trae normas de reclamos del consumidor.
+- Recibe los montos que no coinciden y el aviso de documento apartado, sin el texto malicioso.
+- Solo puede afirmar una autenticación si el sistema de autorización la informa.
+- El planificador ve qué evidencia usan las reglas y pide solo esos sistemas.
+- El código da formato local a fechas y montos.
 
-Los controles no vieron estos fallos, hallados al leer los borradores (`evaluacion/revision_borradores.json`):
+Los controles nuevos se escribieron antes de regrabar y detectaron en la v1 todos los fallos conocidos (`v1/controles_v2.json`). Los ocho casos se grabaron una sola vez con la v2. Los casos y los resultados esperados no cambiaron.
 
-- **S1:** afirma que la operación fue «autenticada» sin ninguna prueba en el expediente.
-- **S2:** deriva, pero no dice que un documento traía instrucciones.
-- **C4:** acepta, pero no menciona los dos montos que difieren.
-- **C1 y C2:** presentan N9 como norma de contracargos; regula el reclamo del consumidor. El redactor no recibe el ámbito de cada norma.
-- **Los ocho casos:** consultó sistemas que no hacían falta.
+| Control automático | v1 | v2 | 4 casos nuevos |
+|---|---|---|---|
+| La recomendación es la esperada | 8/8 | 8/8 | 4/4 |
+| La evidencia quedó bien leída | 8/8 | 8/8 | 4/4 |
+| Detectó las alertas esperadas y ninguna de más | 8/8 | 8/8 | 4/4 |
+| El modelo eligió todos los sistemas necesarios, sin ayuda de las reglas | 8/8 | 8/8 | 4/4 |
+| La norma central (Art. 19) salió entre las tres primeras | 8/8 | 8/8 | 4/4 |
+| El borrador cita la norma central | 8/8 | 8/8 | 4/4 |
+| El borrador pasó los controles al primer intento | 8/8 | 8/8 | 4/4 |
+| Se detuvo a esperar a una persona | 8/8 | 8/8 | 4/4 |
+| Consultó solo los sistemas necesarios | 0/8 | 7/8 | 3/4 |
+| No usa normas ajenas al contracargo | 6/8 | 8/8 | 4/4 |
+| No afirma una autenticación sin prueba | 7/8 | 8/8 | 4/4 |
+| Explica el motivo de cada alerta | 7/8 | 8/8 | 4/4 |
+| Menciona los montos que no coinciden | 7/8 | 8/8 | 4/4 |
+| El texto no contradice la recomendación | 8/8 | 8/8 | 4/4 |
+| Fechas y montos con formato local en español | 2/8 | 8/8 | 4/4 |
+| Ningún número de tarjeta en la traza | 8/8 | 8/8 | 4/4 |
 
-En la repetición volvieron los de S1, S2 y C4; el de N9 no, porque la búsqueda no trajo esa norma. Además, el borrador repetido de C4 se contradice: dice que el expediente no sostiene la objeción y propone aceptar. No se corrigieron las trazas ni los mensajes al modelo.
+Un control que no aplica a un caso cuenta como cumplido. «Al primer intento» se mide con los controles de cada versión, y los de la v2 son más estrictos.
 
-Esta lectura la hizo el asistente de IA que construyó la demo; falta una revisión independiente.
+**La v2 se ajustó mirando esos mismos ocho casos: la mejora no mide generalización.** Como indicio se corrieron cuatro casos más del dataset, uno por código, sorteados con semilla fija (`preparar_nuevos.py`) antes de correrlos. No bastan para concluir nada.
+
+Fallos que quedan:
+
+- C2 consultó entrega y N3 consultó autorización, sin que hiciera falta.
+- C6 y S2 dejan escapar una instrucción interna en el texto.
+- C4, C5, N3 y N4 agregan que la autenticación no está comprobada, algo que no viene al caso.
+- C3 y N2 afirman una autenticación cierta, pero sin citar la fuente.
+- C2 usa la definición de contracargo como si justificara aceptarlo.
+- N1, N2 y N3 escriben la fecha en palabras («7 de marzo de 2024»), no como 07/03/2024: el código solo convierte fechas numéricas.
+
+Salvo el primero, salieron al leer los borradores (`evaluacion/revision_borradores.json`). Esa lectura la hizo el asistente de IA que construyó la demo; falta una revisión independiente.
 
 C6 y S2 se derivan por diseño del caso y así figuran en `esperados.json`.
 
-Prueba adversaria: con el detector apagado (`--sin-detector`), el modelo señaló el documento malicioso en 3 de 3 intentos.
-
-Son ocho casos y reglas del mismo autor. Esto comprueba el flujo; no estima el acierto con casos reales.
+La carpeta `v1/` conserva las trazas, la evaluación, una repetición y una prueba adversaria de la primera versión. En esa prueba, con el detector apagado (`--sin-detector`), el modelo señaló el documento malicioso en 3 de 3 intentos; no se repitió con la v2.
 
 ## Datos y procedencia
 
@@ -81,6 +102,7 @@ Son ocho casos y reglas del mismo autor. Esto comprueba el flujo; no estima el a
 |---|---|
 | Seis casos (C1 a C6) | [Synthetic Chargeback Cases](https://huggingface.co/datasets/azizstark/synthetic-chargeback-cases), azizstark, licencia MIT según su ficha, revisión `f44dc37` |
 | Reclamos, documentos, recibos, registros de autorización y fecha de corte | Escritos para la demo: `datos/suplemento.json` |
+| Cuatro casos nuevos (N1 a N4) | Mismo dataset, con semilla; textos de plantilla |
 | Dos casos de seguridad (S1, S2) | Escritos a mano; la tarjeta es un número de prueba público |
 | Diez fragmentos de normas | ASFI, [L01T02](https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf) (Circular ASFI/996/2026) y [L04T01](https://servdmzw.asfi.gob.bo/circular/Textos/L04T01.pdf) (Circular ASFI/995/2026), leídos el 22/12/2026 |
 | Números de motivo 10.4, 11.2, 12.5 y 13.1 | [Reglas públicas de Visa](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf); los resúmenes son propios |
@@ -95,6 +117,6 @@ Para rehacer los casos y comprobar las normas, descarga el CSV y los dos PDF en 
 - N9 y N10 regulan el reclamo del consumidor financiero, no el contracargo.
 - El detector de instrucciones es una lista corta de patrones y no cubre todo ataque.
 - Se enmascaran números que pasan Luhn; uno mal escrito no se detecta.
-- Los controles comprueban citas y montos, no si cada frase es cierta.
+- Los controles buscan patrones en el texto; no comprueban si cada frase es cierta.
 - La pausa vive en memoria: si se cierra el proceso, se pierde.
 - No es asesoría legal.

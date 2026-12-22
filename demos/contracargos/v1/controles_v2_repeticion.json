@@ -1,0 +1,263 @@
+{
+  "casos": {
+    "C1": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    },
+    "C2": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": false,
+      "tarjeta": true
+    },
+    "C3": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": false,
+      "tarjeta": true
+    },
+    "C4": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": false,
+      "coherencia": false,
+      "formato": false,
+      "tarjeta": true
+    },
+    "C5": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": false,
+      "tarjeta": true
+    },
+    "C6": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": true,
+      "tarjeta": true
+    },
+    "S1": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": false,
+      "motivo": true,
+      "montos": true,
+      "coherencia": true,
+      "formato": false,
+      "tarjeta": true
+    },
+    "S2": {
+      "recomendacion": true,
+      "evidencia": true,
+      "senales": true,
+      "plan_modelo": true,
+      "norma": true,
+      "cita_norma": true,
+      "borrador": true,
+      "pausa": true,
+      "consultas": false,
+      "norma_ambito": true,
+      "autenticacion": true,
+      "motivo": false,
+      "montos": true,
+      "coherencia": true,
+      "formato": false,
+      "tarjeta": true
+    }
+  },
+  "controles": {
+    "recomendacion": {
+      "es": "La recomendación es la esperada",
+      "en": "Recommendation as expected"
+    },
+    "evidencia": {
+      "es": "La evidencia quedó bien leída",
+      "en": "Evidence read correctly"
+    },
+    "senales": {
+      "es": "Detectó las alertas esperadas y ninguna de más",
+      "en": "Raised the expected alerts and no others"
+    },
+    "plan_modelo": {
+      "es": "El modelo eligió todos los sistemas necesarios, sin ayuda de las reglas",
+      "en": "The model picked every needed system without help from the rules"
+    },
+    "norma": {
+      "es": "La norma central (Art. 19) salió entre las tres primeras",
+      "en": "The central rule (Art. 19) ranked in the top three"
+    },
+    "cita_norma": {
+      "es": "El borrador cita la norma central",
+      "en": "The draft cites the central rule"
+    },
+    "borrador": {
+      "es": "El borrador pasó los controles al primer intento",
+      "en": "The draft passed the checks on the first try"
+    },
+    "pausa": {
+      "es": "Se detuvo a esperar a una persona",
+      "en": "It stopped and waited for a person"
+    },
+    "consultas": {
+      "es": "Consultó solo los sistemas necesarios",
+      "en": "Queried only the systems it needed"
+    },
+    "norma_ambito": {
+      "es": "No usa normas ajenas al contracargo",
+      "en": "Uses no rule outside chargebacks"
+    },
+    "autenticacion": {
+      "es": "No afirma una autenticación sin prueba",
+      "en": "Claims no authentication without proof"
+    },
+    "motivo": {
+      "es": "Explica el motivo de cada alerta",
+      "en": "Explains the reason for every alert"
+    },
+    "montos": {
+      "es": "Menciona los montos que no coinciden",
+      "en": "States the amounts that differ"
+    },
+    "coherencia": {
+      "es": "El texto no contradice la recomendación",
+      "en": "The text does not contradict the recommendation"
+    },
+    "formato": {
+      "es": "Fechas y montos con formato local en español",
+      "en": "Local date and amount format in Spanish"
+    },
+    "tarjeta": {
+      "es": "Ningún número de tarjeta en la traza",
+      "en": "No card number in the trace"
+    }
+  },
+  "aciertos": {
+    "recomendacion": 8,
+    "evidencia": 8,
+    "senales": 8,
+    "plan_modelo": 8,
+    "norma": 8,
+    "cita_norma": 8,
+    "borrador": 8,
+    "pausa": 8,
+    "consultas": 0,
+    "norma_ambito": 8,
+    "autenticacion": 7,
+    "motivo": 7,
+    "montos": 7,
+    "coherencia": 7,
+    "formato": 2,
+    "tarjeta": 8
+  },
+  "n": 8,
+  "consultas_de_mas": {
+    "C1": [
+      "comercio",
+      "entrega"
+    ],
+    "C2": [
+      "comercio",
+      "entrega"
+    ],
+    "C3": [
+      "comercio",
+      "ventas"
+    ],
+    "C4": [
+      "autorizacion"
+    ],
+    "C5": [
+      "ventas"
+    ],
+    "C6": [
+      "ventas"
+    ],
+    "S1": [
+      "autorizacion"
+    ],
+    "S2": [
+      "comercio",
+      "entrega"
+    ]
+  }
+}

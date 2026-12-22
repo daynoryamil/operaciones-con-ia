@@ -11,7 +11,7 @@ from . import RAIZ
 from .enmascarar import contiene_tarjeta
 
 REGISTRO = RAIZ / "llamadas.jsonl"
-TOPE = 80
+TOPE = 128
 
 
 class ErrorModelo(RuntimeError):
