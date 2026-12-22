@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+datos/crudo/
+**/crudo/
+.env
+node_modules/
