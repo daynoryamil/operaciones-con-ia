@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "caso": "C5",
+    "grabado": "2026-12-22T19:15:25+00:00",
+    "proveedor": "claude-cli",
+    "modelos": [
+      "claude-haiku-5-5"
+    ],
+    "hoy": "2024-09-11",
+    "detector": true,
+    "sha256": {
+      "datos/reglas.json": "37d389a1402eae6f",
+      "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/normas.json": "9c7e0d509a7b3b1c",
+      "evaluacion/esperados.json": "176228c8afc06f2d",
+      "mesa/grafo.py": "ff6c99d777a6d72c",
+      "mesa/controles.py": "a5a778b817529efe"
+    },
+    "espera_decision": true,
+    "siguiente": [
+      "n_pausa"
+    ]
+  },
+  "reclamo": "Compré hace días y el pedido nunca llegó. La página del envío no cambia desde la primera semana.",
+  "plan": {
+    "elegidas": [
+      "entrega",
+      "ventas",
+      "comercio"
+    ],
+    "agregadas_por_regla": [],
+    "rechazadas": [],
+    "motivos": {
+      "entrega": "Verificar guía de rastreo y estado real del envío",
+      "ventas": "Confirmar pedido, monto pactado y fecha de compra",
+      "comercio": "Revisar recibo emitido y comunicación con el cliente"
+    },
+    "busqueda_norma": "contracargo no recepción mercancía normativa"
+  },
+  "evidencia": {
+    "rastreo": "si",
+    "entrega": "no",
+    "firma": "no",
+    "comunicacion": "no"
+  },
+  "senales": {},
+  "hallazgos": [],
+  "cuarentena": [],
+  "decision": {
+    "recomendacion": "pedir",
+    "regla": "R11",
+    "presentes": [
+      "rastreo"
+    ],
+    "faltantes": [
+      "entrega",
+      "firma"
+    ],
+    "adversas": [],
+    "dias_restantes": 8
+  },
+  "normas": [
+    {
+      "id": "N8",
+      "puntaje": 2.465
+    },
+    {
+      "id": "N2",
+      "puntaje": 1.806
+    },
+    {
+      "id": "N1",
+      "puntaje": 1.662
+    }
+  ],
+  "borrador": {
+    "es": "Le escribimos para solicitar documentación que nos permita continuar la revisión de la operación CB-2024-00106, realizada el 2024-09-03 por 201.69 USD, objeto de un reclamo por falta de recepción de lo adquirido. Contamos con la guía de rastreo [E1], pero no tenemos aún la confirmación de entrega [E2] ni la firma de recepción [E3]. Le pedimos que nos remita estos documentos, así como cualquier comunicación con el cliente [E4] que respalde la transacción. Conforme a la normativa aplicable [N8][N1], la revisión busca demostrar que la transacción fue registrada y autenticada. Esta solicitud no implica una determinación sobre el resultado del caso.",
+    "en": "We are writing to request documentation that allows us to continue reviewing transaction CB-2024-00106, made on 2024-09-03 for 201.69 USD, which is subject to a claim of non-receipt of the purchased item. We have the tracking record [E1], but we do not yet have the delivery confirmation [E2] or the signed proof of receipt [E3]. Please send these documents, as well as any communication with the customer [E4] that supports the transaction. Under the applicable regulations [N8][N1], the review aims to demonstrate that the transaction was registered and authenticated. This request does not imply any determination about the outcome of the case."
+  },
+  "bitacora": [
+    {
+      "n": 1,
+      "hora": "2026-12-22T19:15:14.204+00:00",
+      "nodo": "enmascarar",
+      "tipo": "codigo",
+      "es": "Sin datos de tarjeta en el reclamo",
+      "en": "No card data in the claim",
+      "ms": 0,
+      "datos": {
+        "ocultos": {
+          "tarjeta": 0,
+          "vencimiento": 0,
+          "codigo": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "hora": "2026-12-22T19:15:17.592+00:00",
+      "nodo": "planificar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2398,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1078,
+        "tokens_salida": 150,
+        "mensaje": "Motivo del contracargo: El titular dice que no recibió lo que compró.\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nCompré hace días y el pedido nunca llegó. La página del envío no cambia desde la primera semana.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"entrega\",\"motivo\":\"Verificar guía de rastreo y estado real del envío\"},{\"sistema\":\"ventas\",\"motivo\":\"Confirmar pedido, monto pactado y fecha de compra\"},{\"sistema\":\"comercio\",\"motivo\":\"Revisar recibo emitido y comunicación con el cliente\"}],\"busqueda_norma\":\"contracargo no recepción mercancía normativa\"}"
+      }
+    },
+    {
+      "n": 3,
+      "hora": "2026-12-22T19:15:17.593+00:00",
+      "nodo": "planificar",
+      "tipo": "codigo",
+      "es": "El agente elige 3 sistemas",
+      "en": "The agent picks 3 systems",
+      "ms": 0,
+      "datos": {
+        "elegidas": [
+          "entrega",
+          "ventas",
+          "comercio"
+        ],
+        "agregadas_por_regla": [],
+        "rechazadas": [],
+        "motivos": {
+          "entrega": "Verificar guía de rastreo y estado real del envío",
+          "ventas": "Confirmar pedido, monto pactado y fecha de compra",
+          "comercio": "Revisar recibo emitido y comunicación con el cliente"
+        },
+        "busqueda_norma": "contracargo no recepción mercancía normativa"
+      }
+    },
+    {
+      "n": 4,
+      "hora": "2026-12-22T19:15:17.596+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Entrega respondió",
+      "en": "Delivery answered",
+      "ms": 3,
+      "datos": {
+        "sistema": "entrega",
+        "ruta": "/entrega/envios/CB-2024-00106",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00106",
+          "con_rastreo": true,
+          "entrega": "sin_confirmar",
+          "con_firma": false,
+          "documentos": [
+            {
+              "id": "D1",
+              "titulo": "Historial de la guía",
+              "texto": "Recogido en almacén. En tránsito hacia el centro de distribución. Sin movimientos posteriores registrados."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 5,
+      "hora": "2026-12-22T19:15:17.597+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Ventas respondió",
+      "en": "Sales answered",
+      "ms": 1,
+      "datos": {
+        "sistema": "ventas",
+        "ruta": "/ventas/transacciones/CB-2024-00106",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00106",
+          "fecha": "2024-09-03",
+          "monto_cobrado": 201.69,
+          "moneda": "USD",
+          "terminos_aceptados": false,
+          "dispositivo_conocido": false,
+          "compra_previa_sin_disputa": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 6,
+      "hora": "2026-12-22T19:15:17.600+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Comercio respondió",
+      "en": "Merchant answered",
+      "ms": 3,
+      "datos": {
+        "sistema": "comercio",
+        "ruta": "/comercio/expedientes/CB-2024-00106",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00106",
+          "recibo_disponible": false,
+          "monto_recibo": null,
+          "comunicacion_con_cliente": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 7,
+      "hora": "2026-12-22T19:15:21.580+00:00",
+      "nodo": "leer",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 3033,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1196,
+        "tokens_salida": 322,
+        "mensaje": "Motivo: El titular dice que no recibió lo que compró.\n\nEvidencia según los sistemas:\n- rastreo: Guía de rastreo = si\n- entrega: Entrega confirmada = no\n- firma: Firma de recepción = no\n- comunicacion: Mensajes con el cliente = no\n\nSistemas sin consultar: autorizacion\n\n<documento id=\"D1\" titulo=\"Historial de la guía\">\nRecogido en almacén. En tránsito hacia el centro de distribución. Sin movimientos posteriores registrados.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
+      }
+    },
+    {
+      "n": 8,
+      "hora": "2026-12-22T19:15:21.580+00:00",
+      "nodo": "leer",
+      "tipo": "codigo",
+      "es": "Los documentos no contradicen a los sistemas",
+      "en": "The documents do not contradict the systems",
+      "ms": 0,
+      "datos": {
+        "hallazgos": [],
+        "descartados": [],
+        "consulta_extra": []
+      }
+    },
+    {
+      "n": 9,
+      "hora": "2026-12-22T19:15:21.580+00:00",
+      "nodo": "evaluar",
+      "tipo": "codigo",
+      "es": "Pedir evidencia: Hay indicios, pero falta evidencia y queda tiempo.",
+      "en": "Request evidence: There is some support, but evidence is missing and there is time.",
+      "ms": 0,
+      "datos": {
+        "entrada": {
+          "codigo": "13.1",
+          "evidencia": {
+            "rastreo": "si",
+            "entrega": "no",
+            "firma": "no",
+            "comunicacion": "no"
+          },
+          "senales": {},
+          "dias_transcurridos": 2
+        },
+        "salida": {
+          "recomendacion": "pedir",
+          "regla": "R11",
+          "presentes": [
+            "rastreo"
+          ],
+          "faltantes": [
+            "entrega",
+            "firma"
+          ],
+          "adversas": [],
+          "dias_restantes": 8
+        }
+      }
+    },
+    {
+      "n": 10,
+      "hora": "2026-12-22T19:15:21.582+00:00",
+      "nodo": "normas",
+      "tipo": "codigo",
+      "es": "3 fragmentos de norma encontrados",
+      "en": "3 regulation excerpts found",
+      "ms": 0,
+      "datos": {
+        "consulta": "contracargo El titular dice que no recibió lo que compró contracargo no recepción mercancía normativa",
+        "resultados": [
+          {
+            "id": "N8",
+            "puntaje": 2.465
+          },
+          {
+            "id": "N2",
+            "puntaje": 1.806
+          },
+          {
+            "id": "N1",
+            "puntaje": 1.662
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "hora": "2026-12-22T19:15:25.656+00:00",
+      "nodo": "redactar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 3124,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1600,
+        "tokens_salida": 469,
+        "mensaje": "Tipo de borrador: Mensaje al comercio que pide la evidencia faltante, sin afirmar todavía nada sobre el resultado.\n\nMotivo del contracargo: El titular dice que no recibió lo que compró.\nOperación CB-2024-00106 del 2024-09-03 por 201.69 USD.\nRecomendación fijada por las reglas: Pedir evidencia. Razón: Hay indicios, pero falta evidencia y queda tiempo.\nEvidencia faltante: Entrega confirmada, Firma de recepción\n\nEvidencia:\n[E1] Guía de rastreo: está\n[E2] Entrega confirmada: no está\n[E3] Firma de recepción: no está\n[E4] Mensajes con el cliente: no está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19: «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h: «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i: «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»",
+        "respuesta_cruda": "{\"es\":\"Le escribimos para solicitar documentación que nos permita continuar la revisión de la operación CB-2024-00106, realizada el 2024-09-03 por 201.69 USD, objeto de un reclamo por falta de recepción de lo adquirido. Contamos con la guía de rastreo [E1], pero no tenemos aún la confirmación de entrega [E2] ni la firma de recepción [E3]. Le pedimos que nos remita estos documentos, así como cualquier comunicación con el cliente [E4] que respalde la transacción. Conforme a la normativa aplicable [N8][N1], la revisión busca demostrar que la transacción fue registrada y autenticada. Esta solicitud no implica una determinación sobre el resultado del caso.\",\"en\":\"We are writing to request documentation that allows us to continue reviewing transaction CB-2024-00106, made on 2024-09-03 for 201.69 USD, which is subject to a claim of non-receipt of the purchased item. We have the tracking record [E1], but we do not yet have the delivery confirmation [E2] or the signed proof of receipt [E3]. Please send these documents, as well as any communication with the customer [E4] that supports the transaction. Under the applicable regulations [N8][N1], the review aims to demonstrate that the transaction was registered and authenticated. This request does not imply any determination about the outcome of the case.\"}"
+      }
+    },
+    {
+      "n": 12,
+      "hora": "2026-12-22T19:15:25.658+00:00",
+      "nodo": "validar",
+      "tipo": "codigo",
+      "es": "Borrador aceptado por los controles",
+      "en": "Draft passed the checks",
+      "ms": 0,
+      "datos": {
+        "fallos": [],
+        "intento": 1,
+        "borrador": {
+          "es": "Le escribimos para solicitar documentación que nos permita continuar la revisión de la operación CB-2024-00106, realizada el 2024-09-03 por 201.69 USD, objeto de un reclamo por falta de recepción de lo adquirido. Contamos con la guía de rastreo [E1], pero no tenemos aún la confirmación de entrega [E2] ni la firma de recepción [E3]. Le pedimos que nos remita estos documentos, así como cualquier comunicación con el cliente [E4] que respalde la transacción. Conforme a la normativa aplicable [N8][N1], la revisión busca demostrar que la transacción fue registrada y autenticada. Esta solicitud no implica una determinación sobre el resultado del caso.",
+          "en": "We are writing to request documentation that allows us to continue reviewing transaction CB-2024-00106, made on 2024-09-03 for 201.69 USD, which is subject to a claim of non-receipt of the purchased item. We have the tracking record [E1], but we do not yet have the delivery confirmation [E2] or the signed proof of receipt [E3]. Please send these documents, as well as any communication with the customer [E4] that supports the transaction. Under the applicable regulations [N8][N1], the review aims to demonstrate that the transaction was registered and authenticated. This request does not imply any determination about the outcome of the case."
+        }
+      }
+    },
+    {
+      "n": 13,
+      "hora": "2026-12-22T19:15:25.658+00:00",
+      "nodo": "pausa",
+      "tipo": "humano",
+      "es": "En pausa: espera la decisión de una persona",
+      "en": "Paused: waiting for a person's decision",
+      "ms": 0,
+      "datos": {}
+    }
+  ]
+}

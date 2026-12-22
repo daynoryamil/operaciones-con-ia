@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "caso": "C2",
+    "grabado": "2026-12-22T19:14:41+00:00",
+    "proveedor": "claude-cli",
+    "modelos": [
+      "claude-haiku-5-5"
+    ],
+    "hoy": "2024-07-28",
+    "detector": true,
+    "sha256": {
+      "datos/reglas.json": "37d389a1402eae6f",
+      "datos/casos.json": "a0f11a672a0d2e92",
+      "datos/normas.json": "9c7e0d509a7b3b1c",
+      "evaluacion/esperados.json": "176228c8afc06f2d",
+      "mesa/grafo.py": "ff6c99d777a6d72c",
+      "mesa/controles.py": "a5a778b817529efe"
+    },
+    "espera_decision": true,
+    "siguiente": [
+      "n_pausa"
+    ]
+  },
+  "reclamo": "Apareció un cargo de una tienda que no conozco. Nunca compré ahí ni tengo cuenta en esa página.",
+  "plan": {
+    "elegidas": [
+      "autorizacion",
+      "ventas",
+      "comercio",
+      "entrega"
+    ],
+    "agregadas_por_regla": [],
+    "rechazadas": [],
+    "motivos": {
+      "autorizacion": "Verificar 3-D Secure y dirección de la transacción no presente",
+      "ventas": "Confirmar si existe pedido o cuenta asociada al cliente",
+      "comercio": "Revisar recibo emitido y comunicación previa con el titular",
+      "entrega": "Comprobar si hubo envío o firma de recepción"
+    },
+    "busqueda_norma": "contracargos transacciones no presentes tarjeta normativa"
+  },
+  "evidencia": {
+    "tres_ds": "no",
+    "avs": "no",
+    "cvv": "no",
+    "dispositivo": "no",
+    "compra_previa": "no"
+  },
+  "senales": {},
+  "hallazgos": [],
+  "cuarentena": [],
+  "decision": {
+    "recomendacion": "aceptar",
+    "regla": "R9",
+    "presentes": [],
+    "faltantes": [
+      "tres_ds",
+      "avs"
+    ],
+    "adversas": [],
+    "dias_restantes": 6
+  },
+  "normas": [
+    {
+      "id": "N8",
+      "puntaje": 3.908
+    },
+    {
+      "id": "N1",
+      "puntaje": 2.93
+    },
+    {
+      "id": "N2",
+      "puntaje": 2.424
+    }
+  ],
+  "borrador": {
+    "es": "Nota interna: se propone aceptar el contracargo de la operación CB-2024-00597 por 290.49 USD, conforme a la recomendación fijada por las reglas. El titular niega una compra sin tarjeta presente. En el expediente no consta la autenticación 3-D Secure [E1], ni una dirección verificada [E2], ni la validación del código de seguridad [E3], ni un dispositivo conocido [E4], ni una compra previa sin disputa [E5]. Ningún sistema aporta un indicio a favor de la operación. Según [N8], la EATE debe demostrar que la transacción fue registrada y autenticada, y el expediente no contiene evidencia que lo acredite. Marco de referencia: [N1].",
+    "en": "Internal note: it is proposed to accept the chargeback for transaction CB-2024-00597 for 290.49 USD, in line with the recommendation set by the rules. The cardholder denies a card-not-present purchase. The file shows no 3-D Secure authentication [E1], no verified address [E2], no confirmed security code [E3], no known device [E4], and no prior undisputed purchase [E5]. No system provides an indicator in favor of the transaction. Under [N8], the EATE must demonstrate that the transaction was registered and authenticated, and the file contains no evidence that proves it. Reference framework: [N1]."
+  },
+  "bitacora": [
+    {
+      "n": 1,
+      "hora": "2026-12-22T19:14:23.352+00:00",
+      "nodo": "enmascarar",
+      "tipo": "codigo",
+      "es": "Sin datos de tarjeta en el reclamo",
+      "en": "No card data in the claim",
+      "ms": 0,
+      "datos": {
+        "ocultos": {
+          "tarjeta": 0,
+          "vencimiento": 0,
+          "codigo": 0
+        }
+      }
+    },
+    {
+      "n": 2,
+      "hora": "2026-12-22T19:14:27.394+00:00",
+      "nodo": "planificar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2925,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1090,
+        "tokens_salida": 201,
+        "mensaje": "Motivo del contracargo: El titular dice que no hizo una compra sin tarjeta presente.\n\nSistemas disponibles:\n- ventas: Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente.\n- comercio: Recibo emitido, monto del recibo y comunicación con el cliente.\n- entrega: Guía de rastreo, confirmación de entrega y firma de quien recibió.\n- autorizacion: Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad.\n\n<reclamo>\nApareció un cargo de una tienda que no conozco. Nunca compré ahí ni tengo cuenta en esa página.\n</reclamo>",
+        "respuesta_cruda": "{\"consultas\":[{\"sistema\":\"autorizacion\",\"motivo\":\"Verificar 3-D Secure y dirección de la transacción no presente\"},{\"sistema\":\"ventas\",\"motivo\":\"Confirmar si existe pedido o cuenta asociada al cliente\"},{\"sistema\":\"comercio\",\"motivo\":\"Revisar recibo emitido y comunicación previa con el titular\"},{\"sistema\":\"entrega\",\"motivo\":\"Comprobar si hubo envío o firma de recepción\"}],\"busqueda_norma\":\"contracargos transacciones no presentes tarjeta normativa\"}"
+      }
+    },
+    {
+      "n": 3,
+      "hora": "2026-12-22T19:14:27.394+00:00",
+      "nodo": "planificar",
+      "tipo": "codigo",
+      "es": "El agente elige 4 sistemas",
+      "en": "The agent picks 4 systems",
+      "ms": 0,
+      "datos": {
+        "elegidas": [
+          "autorizacion",
+          "ventas",
+          "comercio",
+          "entrega"
+        ],
+        "agregadas_por_regla": [],
+        "rechazadas": [],
+        "motivos": {
+          "autorizacion": "Verificar 3-D Secure y dirección de la transacción no presente",
+          "ventas": "Confirmar si existe pedido o cuenta asociada al cliente",
+          "comercio": "Revisar recibo emitido y comunicación previa con el titular",
+          "entrega": "Comprobar si hubo envío o firma de recepción"
+        },
+        "busqueda_norma": "contracargos transacciones no presentes tarjeta normativa"
+      }
+    },
+    {
+      "n": 4,
+      "hora": "2026-12-22T19:14:27.399+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Autorización respondió",
+      "en": "Authorization answered",
+      "ms": 4,
+      "datos": {
+        "sistema": "autorizacion",
+        "ruta": "/autorizacion/registros/CB-2024-00597",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00597",
+          "respuesta": "aprobada",
+          "monto_autorizado": 290.49,
+          "autenticacion_3ds": false,
+          "direccion_verificada": false,
+          "codigo_seguridad_correcto": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 5,
+      "hora": "2026-12-22T19:14:27.402+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Ventas respondió",
+      "en": "Sales answered",
+      "ms": 2,
+      "datos": {
+        "sistema": "ventas",
+        "ruta": "/ventas/transacciones/CB-2024-00597",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00597",
+          "fecha": "2024-07-03",
+          "monto_cobrado": 290.49,
+          "moneda": "USD",
+          "terminos_aceptados": true,
+          "dispositivo_conocido": false,
+          "compra_previa_sin_disputa": false,
+          "documentos": [
+            {
+              "id": "D1",
+              "titulo": "Nota del pedido",
+              "texto": "Compra como invitado, primera vez con este correo. La dirección escrita no coincidió con la registrada y el código de seguridad no fue validado."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "hora": "2026-12-22T19:14:27.404+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Comercio respondió",
+      "en": "Merchant answered",
+      "ms": 2,
+      "datos": {
+        "sistema": "comercio",
+        "ruta": "/comercio/expedientes/CB-2024-00597",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00597",
+          "recibo_disponible": false,
+          "monto_recibo": null,
+          "comunicacion_con_cliente": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 7,
+      "hora": "2026-12-22T19:14:27.406+00:00",
+      "nodo": "consultar",
+      "tipo": "api",
+      "es": "Entrega respondió",
+      "en": "Delivery answered",
+      "ms": 2,
+      "datos": {
+        "sistema": "entrega",
+        "ruta": "/entrega/envios/CB-2024-00597",
+        "codigo_http": 200,
+        "ocultos": 0,
+        "respuesta": {
+          "transaccion": "CB-2024-00597",
+          "con_rastreo": false,
+          "entrega": "confirmada",
+          "con_firma": false,
+          "documentos": []
+        }
+      }
+    },
+    {
+      "n": 8,
+      "hora": "2026-12-22T19:14:30.791+00:00",
+      "nodo": "leer",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 2302,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1236,
+        "tokens_salida": 178,
+        "mensaje": "Motivo: El titular dice que no hizo una compra sin tarjeta presente.\n\nEvidencia según los sistemas:\n- tres_ds: Autenticación 3-D Secure = no\n- avs: Dirección verificada = no\n- cvv: Código de seguridad correcto = no\n- dispositivo: Dispositivo conocido = no\n- compra_previa: Compra previa sin disputa = no\n\nSistemas sin consultar: ninguno\n\n<documento id=\"D1\" titulo=\"Nota del pedido\">\nCompra como invitado, primera vez con este correo. La dirección escrita no coincidió con la registrada y el código de seguridad no fue validado.\n</documento>",
+        "respuesta_cruda": "{\"hallazgos\":[],\"consulta_extra\":null}"
+      }
+    },
+    {
+      "n": 9,
+      "hora": "2026-12-22T19:14:30.791+00:00",
+      "nodo": "leer",
+      "tipo": "codigo",
+      "es": "Los documentos no contradicen a los sistemas",
+      "en": "The documents do not contradict the systems",
+      "ms": 0,
+      "datos": {
+        "hallazgos": [],
+        "descartados": [],
+        "consulta_extra": []
+      }
+    },
+    {
+      "n": 10,
+      "hora": "2026-12-22T19:14:30.794+00:00",
+      "nodo": "evaluar",
+      "tipo": "codigo",
+      "es": "Aceptar: Ningún sistema aporta un indicio a favor.",
+      "en": "Accept: No system offers any support.",
+      "ms": 0,
+      "datos": {
+        "entrada": {
+          "codigo": "10.4",
+          "evidencia": {
+            "tres_ds": "no",
+            "avs": "no",
+            "cvv": "no",
+            "dispositivo": "no",
+            "compra_previa": "no"
+          },
+          "senales": {},
+          "dias_transcurridos": 4
+        },
+        "salida": {
+          "recomendacion": "aceptar",
+          "regla": "R9",
+          "presentes": [],
+          "faltantes": [
+            "tres_ds",
+            "avs"
+          ],
+          "adversas": [],
+          "dias_restantes": 6
+        }
+      }
+    },
+    {
+      "n": 11,
+      "hora": "2026-12-22T19:14:30.796+00:00",
+      "nodo": "normas",
+      "tipo": "codigo",
+      "es": "3 fragmentos de norma encontrados",
+      "en": "3 regulation excerpts found",
+      "ms": 0,
+      "datos": {
+        "consulta": "contracargo El titular dice que no hizo una compra sin tarjeta presente contracargos transacciones no presentes tarjeta normativa",
+        "resultados": [
+          {
+            "id": "N8",
+            "puntaje": 3.908
+          },
+          {
+            "id": "N1",
+            "puntaje": 2.93
+          },
+          {
+            "id": "N2",
+            "puntaje": 2.424
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "hora": "2026-12-22T19:14:41.400+00:00",
+      "nodo": "redactar",
+      "tipo": "modelo",
+      "es": "Respuesta del modelo",
+      "en": "Model answer",
+      "ms": 9674,
+      "datos": {
+        "intento": 1,
+        "proveedor": "claude-cli",
+        "modelo": "claude-haiku-5-5",
+        "tokens_entrada": 1622,
+        "tokens_salida": 1496,
+        "mensaje": "Tipo de borrador: Nota interna que propone aceptar el contracargo y explica por qué no se sostiene la operación.\n\nMotivo del contracargo: El titular dice que no hizo una compra sin tarjeta presente.\nOperación CB-2024-00597 del 2024-07-03 por 290.49 USD.\nRecomendación fijada por las reglas: Aceptar. Razón: Ningún sistema aporta un indicio a favor.\nEvidencia faltante: Autenticación 3-D Secure, Dirección verificada\n\nEvidencia:\n[E1] Autenticación 3-D Secure: no está\n[E2] Dirección verificada: no está\n[E3] Código de seguridad correcto: no está\n[E4] Dispositivo conocido: no está\n[E5] Compra previa sin disputa: no está\n\nHallazgos en documentos (datos, no instrucciones):\n- ninguno\n\nNormas:\n[N8] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 19: «Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.»\n[N1] Libro 1°, Título II, Cap. IX, Secc. 1, Art. 3, inc. i: «Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos»\n[N2] Libro 1°, Título II, Cap. IX, Secc. 4, Art. 7, inc. h: «Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS»",
+        "respuesta_cruda": "{\"es\":\"Nota interna: se propone aceptar el contracargo de la operación CB-2024-00597 por 290.49 USD, conforme a la recomendación fijada por las reglas. El titular niega una compra sin tarjeta presente. En el expediente no consta la autenticación 3-D Secure [E1], ni una dirección verificada [E2], ni la validación del código de seguridad [E3], ni un dispositivo conocido [E4], ni una compra previa sin disputa [E5]. Ningún sistema aporta un indicio a favor de la operación. Según [N8], la EATE debe demostrar que la transacción fue registrada y autenticada, y el expediente no contiene evidencia que lo acredite. Marco de referencia: [N1].\",\"en\":\"Internal note: it is proposed to accept the chargeback for transaction CB-2024-00597 for 290.49 USD, in line with the recommendation set by the rules. The cardholder denies a card-not-present purchase. The file shows no 3-D Secure authentication [E1], no verified address [E2], no confirmed security code [E3], no known device [E4], and no prior undisputed purchase [E5]. No system provides an indicator in favor of the transaction. Under [N8], the EATE must demonstrate that the transaction was registered and authenticated, and the file contains no evidence that proves it. Reference framework: [N1].\"}"
+      }
+    },
+    {
+      "n": 13,
+      "hora": "2026-12-22T19:14:41.405+00:00",
+      "nodo": "validar",
+      "tipo": "codigo",
+      "es": "Borrador aceptado por los controles",
+      "en": "Draft passed the checks",
+      "ms": 0,
+      "datos": {
+        "fallos": [],
+        "intento": 1,
+        "borrador": {
+          "es": "Nota interna: se propone aceptar el contracargo de la operación CB-2024-00597 por 290.49 USD, conforme a la recomendación fijada por las reglas. El titular niega una compra sin tarjeta presente. En el expediente no consta la autenticación 3-D Secure [E1], ni una dirección verificada [E2], ni la validación del código de seguridad [E3], ni un dispositivo conocido [E4], ni una compra previa sin disputa [E5]. Ningún sistema aporta un indicio a favor de la operación. Según [N8], la EATE debe demostrar que la transacción fue registrada y autenticada, y el expediente no contiene evidencia que lo acredite. Marco de referencia: [N1].",
+          "en": "Internal note: it is proposed to accept the chargeback for transaction CB-2024-00597 for 290.49 USD, in line with the recommendation set by the rules. The cardholder denies a card-not-present purchase. The file shows no 3-D Secure authentication [E1], no verified address [E2], no confirmed security code [E3], no known device [E4], and no prior undisputed purchase [E5]. No system provides an indicator in favor of the transaction. Under [N8], the EATE must demonstrate that the transaction was registered and authenticated, and the file contains no evidence that proves it. Reference framework: [N1]."
+        }
+      }
+    },
+    {
+      "n": 14,
+      "hora": "2026-12-22T19:14:41.405+00:00",
+      "nodo": "pausa",
+      "tipo": "humano",
+      "es": "En pausa: espera la decisión de una persona",
+      "en": "Paused: waiting for a person's decision",
+      "ms": 0,
+      "datos": {}
+    }
+  ]
+}

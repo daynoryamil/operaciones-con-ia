@@ -1,0 +1,130 @@
+{
+  "consulta": "2026-12-22",
+  "nota": "Copia literal de fragmentos breves; se unieron los saltos de línea del PDF. N9 y N10 regulan el reclamo del consumidor financiero, no el contracargo.",
+  "sha256_pdf": {
+    "L01T02": "018c38896aab7bd98e5982531da615c5b59fe21a0a0326de443d3519bec38957",
+    "L04T01": "4afb938c1dfce16c18ff49646d86ceb5b9284da3bad571935a9b84c16d3620d4"
+  },
+  "fragmentos": [
+    {
+      "id": "N1",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 1, Art. 3, inc. i",
+      "circular": "ASFI/996/2026",
+      "titulo": "Definición de contracargo",
+      "texto": "Contracargo: Procedimiento para la gestión de disputas y resolución de reclamos realizados por los emisores, tarjetahabientes o aceptantes, por transacciones no aceptadas y/o reclamadas por alguno de éstos",
+      "resumen_en": "Defines a chargeback as the procedure for managing disputes over transactions.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N2",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 7, inc. h",
+      "circular": "ASFI/996/2026",
+      "titulo": "Servicio de gestión de contracargos",
+      "texto": "Gestión de contracargos y disputas relacionadas con transacciones realizadas en ATM y/o POS",
+      "resumen_en": "Lists chargeback and dispute handling among the services a card administrator may offer.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N3",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 9",
+      "circular": "ASFI/996/2026",
+      "titulo": "Contenido del recibo",
+      "texto": "Por cada operación realizada en un POS, el equipo debe emitir un recibo de la transacción realizada donde se exponga mínimamente la siguiente información",
+      "resumen_en": "Each POS sale must produce a receipt with minimum details, including the amount.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N4",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 9",
+      "circular": "ASFI/996/2026",
+      "titulo": "Ocultar números de tarjeta",
+      "texto": "los recibos expedidos por los POS que exponen información confidencial, tales como número de cuenta y número de tarjeta, deben truncar u ocultar parte de dicha información.",
+      "resumen_en": "Receipts must truncate or hide part of account and card numbers.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N5",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 11",
+      "circular": "ASFI/996/2026",
+      "titulo": "Monitoreo de fraude",
+      "texto": "La EATE debe contar con sistemas para el monitoreo de sus operaciones, que tengan como objetivo detectar transacciones que no correspondan al comportamiento habitual de consumo del tarjetahabiente o que presuman la ocurrencia de fraudes.",
+      "resumen_en": "Requires monitoring for unusual or possibly fraudulent transactions.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N6",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 12, inc. a",
+      "circular": "ASFI/996/2026",
+      "titulo": "Conservación de registros",
+      "texto": "Conservar los registros y/o respaldos electrónicos y/o documentarios de las operaciones efectuadas, microfilmados o registrados en medios magnéticos y electrónicos, por un periodo no menor a (10) diez años desde la fecha de su último asiento contable",
+      "resumen_en": "Transaction records must be kept for at least ten years.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N7",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 18",
+      "circular": "ASFI/996/2026",
+      "titulo": "Reglas de las marcas",
+      "texto": "La EATE que realice el procesamiento y administración de tarjetas asociadas a marcas internacionales de tarjetas electrónicas, debe cumplir con las normas y regulaciones establecidas por éstas, para la aceptación de transacciones de las mismas en POS de los aceptantes y cajeros automáticos.",
+      "resumen_en": "Card administrators must follow the rules of the international card schemes.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N8",
+      "documento": "L01T02",
+      "reglamento": "Libro 1°, Título II, Cap. IX",
+      "referencia": "Secc. 4, Art. 19",
+      "circular": "ASFI/996/2026",
+      "titulo": "Verificación de transacciones no reconocidas",
+      "texto": "Las transacciones que sean objeto de rechazo o reclamo por parte del tarjetahabiente o titular del instrumento electrónico de pago, deben ser revisadas por la Empresa Administradora de Tarjetas Electrónicas a solicitud del emisor, con el propósito de demostrar que las mismas fueron registradas y autenticadas, para lo cual, la EATE debe contar con procedimientos para la gestión de contracargos.",
+      "resumen_en": "Disputed transactions are reviewed at the issuer's request, to show they were recorded and authenticated.",
+      "ambito": "administradora",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L01T02.pdf"
+    },
+    {
+      "id": "N9",
+      "documento": "L04T01",
+      "reglamento": "Libro 4°, Título I, Cap. I",
+      "referencia": "Secc. 4, Art. 5, inc. e",
+      "circular": "ASFI/995/2026",
+      "titulo": "Análisis de la documentación",
+      "texto": "Realizar el análisis de toda la documentación presentada por los consumidores financieros que respalda el reclamo",
+      "resumen_en": "Requires analysing all documents that support a consumer complaint.",
+      "ambito": "reclamo_del_consumidor",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L04T01.pdf"
+    },
+    {
+      "id": "N10",
+      "documento": "L04T01",
+      "reglamento": "Libro 4°, Título I, Cap. I",
+      "referencia": "Secc. 4, Art. 3, inc. c",
+      "circular": "ASFI/995/2026",
+      "titulo": "Respuesta íntegra",
+      "texto": "Íntegra: Debe corresponder a la verdad de los hechos, ser completa, exacta, imparcial y verificable, respecto a los aspectos planteados en el reclamo",
+      "resumen_en": "Complaint responses must be truthful, complete, accurate, impartial and verifiable.",
+      "ambito": "reclamo_del_consumidor",
+      "enlace": "https://servdmzw.asfi.gob.bo/circular/Textos/L04T01.pdf"
+    }
+  ]
+}

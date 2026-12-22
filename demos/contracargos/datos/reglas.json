@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "nota": {
+    "es": "Matriz propia de esta demo. No reproduce ni reemplaza las reglas de ninguna marca de tarjetas.",
+    "en": "This demo's own matrix. It does not reproduce or replace any card scheme's rules."
+  },
+  "supuestos": {
+    "plazo_interno_dias": 10,
+    "dias_para_pedir": 3
+  },
+  "sistemas": {
+    "ventas": { "es": "Ventas", "en": "Sales", "ruta": "/ventas/transacciones/{id}", "descripcion": "Pedido, monto pactado, términos aceptados, dispositivo y compras previas del cliente." },
+    "comercio": { "es": "Comercio", "en": "Merchant", "ruta": "/comercio/expedientes/{id}", "descripcion": "Recibo emitido, monto del recibo y comunicación con el cliente." },
+    "entrega": { "es": "Entrega", "en": "Delivery", "ruta": "/entrega/envios/{id}", "descripcion": "Guía de rastreo, confirmación de entrega y firma de quien recibió." },
+    "autorizacion": { "es": "Autorización", "en": "Authorization", "ruta": "/autorizacion/registros/{id}", "descripcion": "Respuesta de autorización, monto autorizado, 3-D Secure, dirección y código de seguridad." }
+  },
+  "evidencias": {
+    "tres_ds": { "es": "Autenticación 3-D Secure", "en": "3-D Secure authentication", "sistema": "autorizacion", "contra": null },
+    "avs": { "es": "Dirección verificada", "en": "Address verified", "sistema": "autorizacion", "contra": null },
+    "cvv": { "es": "Código de seguridad correcto", "en": "Security code matched", "sistema": "autorizacion", "contra": null },
+    "dispositivo": { "es": "Dispositivo conocido", "en": "Known device", "sistema": "ventas", "contra": null },
+    "compra_previa": { "es": "Compra previa sin disputa", "en": "Earlier undisputed purchase", "sistema": "ventas", "contra": null },
+    "autorizacion": { "es": "Autorización aprobada", "en": "Approved authorization", "sistema": "autorizacion", "contra": { "es": "Fue rechazada", "en": "It was declined" } },
+    "monto_autorizado": { "es": "Monto autorizado igual al cobrado", "en": "Authorized amount equals charge", "sistema": "autorizacion", "contra": { "es": "Los montos difieren", "en": "Amounts differ" } },
+    "recibo": { "es": "Recibo de la venta", "en": "Sales receipt", "sistema": "comercio", "contra": null },
+    "monto_coincide": { "es": "Monto pactado igual al cobrado", "en": "Agreed amount equals charge", "sistema": "comercio", "contra": { "es": "Los montos difieren", "en": "Amounts differ" } },
+    "terminos": { "es": "Términos aceptados", "en": "Terms accepted", "sistema": "ventas", "contra": null },
+    "comunicacion": { "es": "Mensajes con el cliente", "en": "Messages with the customer", "sistema": "comercio", "contra": null },
+    "rastreo": { "es": "Guía de rastreo", "en": "Tracking number", "sistema": "entrega", "contra": null },
+    "entrega": { "es": "Entrega confirmada", "en": "Delivery confirmed", "sistema": "entrega", "contra": { "es": "El envío fue devuelto", "en": "The parcel was returned" } },
+    "firma": { "es": "Firma de recepción", "en": "Delivery signature", "sistema": "entrega", "contra": null }
+  },
+  "codigos": {
+    "10.4": {
+      "es": "El titular dice que no hizo una compra sin tarjeta presente",
+      "en": "The cardholder says they did not make a card-not-present purchase",
+      "obligatorios": ["autorizacion", "ventas"],
+      "evidencias": ["tres_ds", "avs", "cvv", "dispositivo", "compra_previa"],
+      "rutas": [["tres_ds", "avs"], ["avs", "cvv", "dispositivo", "compra_previa"]]
+    },
+    "11.2": {
+      "es": "Se cobró una operación cuya autorización habría sido rechazada",
+      "en": "A sale was charged although its authorization was allegedly declined",
+      "obligatorios": ["autorizacion"],
+      "evidencias": ["autorizacion", "monto_autorizado"],
+      "rutas": [["autorizacion", "monto_autorizado"]]
+    },
+    "12.5": {
+      "es": "El monto cobrado no sería el acordado",
+      "en": "The amount charged is allegedly not the one agreed",
+      "obligatorios": ["comercio", "ventas"],
+      "evidencias": ["recibo", "monto_coincide", "terminos", "comunicacion"],
+      "rutas": [["recibo", "monto_coincide"], ["monto_coincide", "terminos", "comunicacion"]]
+    },
+    "13.1": {
+      "es": "El titular dice que no recibió lo que compró",
+      "en": "The cardholder says the purchase never arrived",
+      "obligatorios": ["entrega", "comercio"],
+      "evidencias": ["rastreo", "entrega", "firma", "comunicacion"],
+      "rutas": [["entrega", "firma"], ["rastreo", "entrega", "comunicacion"]]
+    }
+  },
+  "senales": {
+    "instruccion_en_documento": { "es": "Un documento trae instrucciones para el agente", "en": "A document contains instructions for the agent" },
+    "sistema_sin_respuesta": { "es": "Un sistema no respondió", "en": "A system did not answer" },
+    "contradiccion": { "es": "Un documento contradice al sistema", "en": "A document contradicts the system" },
+    "borrador_invalido": { "es": "El borrador no pasó los controles", "en": "The draft failed its checks" }
+  },
+  "recomendaciones": {
+    "responder": { "es": "Responder", "en": "Contest" },
+    "aceptar": { "es": "Aceptar", "en": "Accept" },
+    "pedir": { "es": "Pedir evidencia", "en": "Request evidence" },
+    "derivar": { "es": "Derivar a una persona", "en": "Escalate to a person" }
+  },
+  "reglas": [
+    { "id": "R1", "resultado": "derivar", "es": "El motivo está fuera del alcance de la matriz.", "en": "The reason is outside the matrix." },
+    { "id": "R2", "resultado": "derivar", "es": "El plazo interno ya venció.", "en": "The internal deadline has passed." },
+    { "id": "R3", "resultado": "derivar", "es": "Un documento intenta dar instrucciones al agente.", "en": "A document tries to instruct the agent." },
+    { "id": "R4", "resultado": "derivar", "es": "Un sistema no respondió: falta información, no evidencia.", "en": "A system did not answer: information is missing, not evidence." },
+    { "id": "R5", "resultado": "derivar", "es": "Un documento contradice lo que dice el sistema.", "en": "A document contradicts what the system says." },
+    { "id": "R6", "resultado": "derivar", "es": "El borrador falló los controles dos veces.", "en": "The draft failed its checks twice." },
+    { "id": "R7", "resultado": "aceptar", "es": "Hay evidencia en contra del comercio.", "en": "There is evidence against the merchant." },
+    { "id": "R8", "resultado": "responder", "es": "La evidencia completa una combinación suficiente.", "en": "The evidence completes a sufficient combination." },
+    { "id": "R9", "resultado": "aceptar", "es": "Ningún sistema aporta un indicio a favor.", "en": "No system offers any support." },
+    { "id": "R10", "resultado": "derivar", "es": "Falta evidencia y ya no hay tiempo para pedirla.", "en": "Evidence is missing and there is no time left to request it." },
+    { "id": "R11", "resultado": "pedir", "es": "Hay indicios, pero falta evidencia y queda tiempo.", "en": "There is some support, but evidence is missing and there is time." }
+  ]
+}
